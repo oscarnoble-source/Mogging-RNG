@@ -394,12 +394,35 @@ input[type=text]{font:16px Outfit,sans-serif;background:var(--card2);border:1px 
 #adm .pinpad{display:grid;grid-template-columns:repeat(3,72px);gap:10px;justify-content:center}
 #adm .pinpad button{height:64px;border-radius:50%;font-size:24px;font-weight:700}
 #adm .pinpad button[data-pin=c],#adm .pinpad button[data-pin=b]{font-size:15px;border:0;background:none}
+
+/* ---- name screen, leaderboard, broadcast ---- */
+#namebox,#bcast{position:fixed;inset:0;z-index:45;background:radial-gradient(900px 600px at 50% 35%,#26304a,#0c1018 75%);display:none;align-items:center;justify-content:center;padding:16px}
+#bcast{z-index:46;background:rgba(8,11,18,.8)}
+#namebox.show,#bcast.show{display:flex}
+#namebox form,#bcast .bc{width:min(440px,100%);background:#1b2131;border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center}
+#namebox h2{font-size:30px;margin:0 0 4px}#namebox h2 span{color:var(--gold)}
+#namebox p{color:var(--mut);margin:0 0 16px}
+#namebox input{width:100%;font:20px Outfit,sans-serif;text-align:center;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:12px;margin-bottom:8px}
+#namebox .err{color:var(--red);font-size:14px;min-height:20px;margin:0 0 8px}
+#bcast .bc{border-color:var(--gold);text-align:left}
+#bcast .bc small{color:var(--gold);font-weight:700}
+#bcast .bc p{font-size:20px;font-weight:600;margin:8px 0 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.lb{display:grid;gap:4px}
+.lbrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--card2);border-radius:12px;padding:8px 12px;font-size:15px}
+.lbrow .pos{font-weight:800;font-size:18px;color:var(--mut);text-align:center}
+.lbrow:nth-child(1) .pos{color:#ffd84d}.lbrow:nth-child(2) .pos{color:#d8dde6}.lbrow:nth-child(3) .pos{color:#e0a46a}
+.lbrow .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbrow .sc{font-weight:800;font-size:18px;color:var(--gold);text-align:right}
+.lbrow.me{outline:2px solid var(--lil)}
+.lbrow .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5d6680;margin-right:6px}.lbrow .dot.live{background:var(--gold)}
+.lbsort{display:inline-flex;gap:4px;background:var(--card2);border-radius:12px;padding:4px;margin-bottom:10px}.lbsort button{min-height:34px;font-size:13px;border:0;background:none;color:var(--mut)}.lbsort button.sel{background:var(--lil);color:#1b1533}
+#adm textarea{width:100%;font:16px Outfit,sans-serif;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px;min-height:70px;resize:vertical}
 </style>
 </head>
 <body>
 <div id="annc" role="status"></div><div class="wrap">
  <div class="top"><h1>Mog <span>RNG</span></h1><button id="adminBtn" class="mutebtn" style="margin-left:auto">Admin</button><button id="replayIntro" class="mutebtn" style="margin-left:0">Intro</button><button id="howto" class="mutebtn" style="margin-left:0">How to play</button><button id="mute" class="mutebtn" style="margin-left:0" aria-label="Toggle sound"></button><div class="hud" id="hud"></div></div>
- <nav class="tabs"><button data-tab="roll" class="cur">Roll</button><button data-tab="show">Showroom</button><button data-tab="index">Index</button><button data-tab="live">Live</button></nav>
+ <nav class="tabs"><button data-tab="roll" class="cur">Roll</button><button data-tab="show">Showroom</button><button data-tab="index">Index</button><button data-tab="leaders">Leaderboard</button><button data-tab="live">Live</button></nav>
 
  <div class="view cur" id="v-roll"><div class="grid">
   <section class="card fighterc"><div class="fhd" id="fhd"></div><div class="mini" id="minifig"></div><div class="pinfo" id="pinfo"></div></section>
@@ -426,7 +449,8 @@ input[type=text]{font:16px Outfit,sans-serif;background:var(--card2);border:1px 
 
  
 
- <div class="view" id="v-live"><div class="livegrid"><section class="card"><h2>Players</h2><div id="liveStatus"></div><div class="plist" id="plist"></div></section><section class="card"><h2>Chat</h2><div class="chats" id="chatTabs"></div><div class="chatbox" id="chatbox"></div><form class="chatin" id="chatForm"><input id="chatIn" maxlength="200" autocomplete="off" placeholder="Say something nice…"><button class="big" style="width:auto;padding:0 18px" type="submit">Send</button></form><p class="note">Be kind. Messages over 200 characters are cut off. The admin can remove messages.</p></section></div></div>
+ <div class="view" id="v-leaders"><section class="card"><h2>Leaderboard</h2><div class="lbsort" id="lbSort"></div><div id="lbStatus"></div><div class="lb" id="lb"></div></section></div>
+ <div class="view" id="v-live"><div class="livegrid"><section class="card"><h2 id="onlineHd">Online now</h2><div id="liveStatus"></div><div class="plist" id="plist"></div></section><section class="card"><h2>Chat</h2><div class="chats" id="chatTabs"></div><div class="chatbox" id="chatbox"></div><form class="chatin" id="chatForm"><input id="chatIn" maxlength="200" autocomplete="off" placeholder="Say something nice…"><button class="big" style="width:auto;padding:0 18px" type="submit">Send</button></form><p class="note">Be kind. Messages over 200 characters are cut off. The admin can remove messages.</p></section></div></div>
  <div class="view" id="v-index">
   <section class="card"><h2>Rarity index</h2><p class="note" style="margin:0 0 8px">All 200 rarity classes. Every feature has its own name for each class (a Gigachad-class jaw is a "Gigachad Jawline", a Diamond-class nose is a "Diamond Nose", and lower classes get names like Chiselled, Hunter or Coat-Hanger). A coloured cell means you have pulled that class on something; the number is how many times.</p><div class="scroll" id="rindex"></div></section>
   <section class="card" style="margin-top:14px"><h2>Features</h2><div class="scroll" id="cindex"></div></section>
@@ -439,6 +463,8 @@ input[type=text]{font:16px Outfit,sans-serif;background:var(--card2);border:1px 
 <div id="wo" aria-live="assertive"></div>
 <div id="tut" role="dialog" aria-modal="true" aria-label="Tutorial"><div class="spot" id="tspot"></div><div class="tcard" id="tcard"></div></div>
 <div id="cs" aria-live="polite"></div>
+<div id="namebox" role="dialog" aria-modal="true" aria-label="Choose your name"><form id="nameForm"><h2>Mog <span>RNG</span></h2><p>Pick a name. Other players see it on the leaderboard and in chat.</p><input id="nameIn" maxlength="16" autocomplete="off" placeholder="Your name"><p class="err" id="nameErr"></p><button class="big" type="submit">Let's go</button></form></div>
+<div id="bcast" role="alertdialog" aria-modal="true" aria-label="Message from the admin"><div class="bc"><small>MESSAGE FROM THE ADMIN</small><p id="bcText"></p><button class="big" id="bcOk">Got it</button></div></div>
 <div id="adm" role="dialog" aria-modal="true" aria-label="Admin panel"><div class="box" id="admBox"></div></div>
 <div id="fight" role="dialog" aria-modal="true"><div class="fbox" id="fbox"></div></div>
 <script>
@@ -1126,6 +1152,7 @@ function render(){
  }
  
  if(tab==='live')renderLive();
+ if(tab==='leaders')renderBoard();
  if(tab==='index'){
   const found={};for(const k in G.col){const t=k.split('|')[1];found[t]=(found[t]||0)+G.col[k]}
   $('rindex').innerHTML=`<table><thead><tr><th>Family</th>${GRADE.map(g=>`<th>${g}</th>`).join('')}</tr></thead><tbody>${FAM.map((f,fi)=>`<tr><td style="color:${f[1]}">${f[0]}</td>${GRADE.map((g,gi)=>{const i=fi*10+gi+1,n=found[i];return n?`<td class="f" style="color:${f[1]}">${fmt(n)}<small>1/${short(TIERS[i].o)}</small></td>`:`<td class="n">?<small>1/${short(TIERS[i].o)}</small></td>`}).join('')}</tr>`).join('')}<tr><td style="color:#ff4dff">${found[NT]?'Ascended':'???'}</td><td colspan="10" class="${found[NT]?'f':'n'}" style="${found[NT]?'color:#ff4dff':''}">${found[NT]?fmt(found[NT])+' · 1 in 1,000,000,000':'A hidden rarity above Mogger. Nobody knows the odds until they find it.'}</td></tr></tbody></table>`;
@@ -1459,7 +1486,9 @@ let profT=null;function pushProfile(){if(!NET.on)return;clearTimeout(profT);prof
 function netStart(){
  const me=ref('players/'+NET.uid);me.update(profile());me.child('online').onDisconnect().set(false);me.child('lastSeen').onDisconnect().set(firebase.database.ServerValue.TIMESTAMP);
  ref('config/admins/'+NET.uid).on('value',v=>{NET.admin=!!v.val();if(tab==='live')renderLive();if($('adm').classList.contains('show')&&admOK)admPanel()});
- ref('players').orderByChild('lastSeen').limitToLast(150).on('value',v=>{NET.players=v.val()||{};if(tab==='live')renderPlayers();const gp=$('grP');if(gp){const cur=gp.value;gp.innerHTML=Object.entries(NET.players).sort((a,b)=>b[1].online-a[1].online).map(([u,p])=>`<option value="${esc(u)}">${esc(p.name||'Player')}${p.online?' (online)':''}</option>`).join('');if(cur)gp.value=cur}});
+ ref('players').orderByChild('score').limitToLast(100).on('value',v=>{NET.board=v.val()||{};if(tab==='leaders')renderBoard()});
+ ref('live/broadcast').on('value',v=>{const b=v.val();if(!b||!b.id||G.seenBc===b.id)return;const fresh=Math.abs(now()-(b.ts||0))<15*60e3;G.seenBc=b.id;save();if(fresh){$('bcText').textContent=b.text||'';$('bcast').classList.add('show');SFX.ding()}});
+ ref('players').orderByChild('lastSeen').limitToLast(150).on('value',v=>{NET.players=v.val()||{};if(tab==='live')renderPlayers();if(tab==='leaders')renderBoard();const gp=$('grP');if(gp){const cur=gp.value;gp.innerHTML=Object.entries(NET.players).sort((a,b)=>b[1].online-a[1].online).map(([u,p])=>`<option value="${esc(u)}">${esc(p.name||'Player')}${p.online?' (online)':''}</option>`).join('');if(cur)gp.value=cur}});
  ref('chat/global').limitToLast(60).on('value',v=>{NET.chat.global=Object.entries(v.val()||{}).map(([id,m])=>({id,...m}));if(NET.chan==='global')renderChat()});
  ref('inbox/'+NET.uid).limitToLast(60).on('value',v=>{const a=Object.entries(v.val()||{}).map(([id,m])=>({id,...m}));if(a.length>NET.inbox.length&&NET.inbox.length&&a[a.length-1].from!==NET.uid)toast('New message',`${a[a.length-1].name}: ${a[a.length-1].text}`,'#b9a6ff');NET.inbox=a;if(NET.chan==='inbox')renderChat()});
  ref('groupsOf/'+NET.uid).on('value',v=>{const ids=Object.keys(v.val()||{});for(const g in NET.myGroups)if(!ids.includes(g)){ref('groupChat/'+g).off();delete NET.myGroups[g]}
@@ -1481,13 +1510,14 @@ function renderAnn(){const a=$('annc'),L=NET.luck&&NET.luck.ends>now()?NET.luck:
  a.innerHTML=h;a.classList.toggle('show',!!h)}
 setInterval(()=>{if(NET.luck)renderAnn()},30000);
 function renderLive(){
- $('liveStatus').innerHTML=NET.on?`<p class="odds2" style="margin:0 0 8px">Online as <b>${esc(G.look.name)}</b>${NET.admin?' <span class="tagA">ADMIN</span>':''}. Change your name in Customise.</p>`:`<div class="offline">${esc(NET.err||'Connecting…')}</div>`;
+ $('liveStatus').innerHTML=NET.on?`<p class="odds2" style="margin:0 0 8px">Online as <b>${esc(G.look.name)}</b>${NET.admin?' <span class="tagA">ADMIN</span>':''}. <button id="rename" style="min-height:30px;font-size:12px">Change name</button></p>`:`<div class="offline">${esc(NET.err||'Connecting…')}</div>`;
  renderPlayers();renderChatTabs();renderChat();
 }
 function renderPlayers(){
  if(!NET.on){$('plist').innerHTML='';return}
  const memberOf=uid=>Object.entries(NET.groups).filter(([g,x])=>x.members&&x.members[uid]).map(([g,x])=>x.name);
  const ps=Object.entries(NET.players).sort((a,b)=>(b[1].online-a[1].online)||(b[1].score-a[1].score));
+ const nOn=ps.filter(([u,p])=>p.online).length;$('onlineHd').textContent=`Online now · ${nOn}`;
  $('plist').innerHTML=ps.map(([uid,p])=>{const gs=memberOf(uid);return `<div class="prow"><span class="dot ${p.online?'live':''}"></span><span class="sp"><b>${esc(p.name||'Player')}</b>${gs.map(g=>`<span class="tagv">${esc(g)}</span>`).join('')} <span class="odds2">${esc(p.rank||'')} · ${(+p.score||0).toFixed(1)}${p.rebirths?' · ✦'+(+p.rebirths):''}</span></span>${uid!==NET.uid?`<button data-dm="${esc(uid)}">Message</button>`:'<span class="odds2">you</span>'}</div>`}).join('')||'<div class="offline">Nobody here yet.</div>';
 }
 function renderChatTabs(){
@@ -1529,6 +1559,7 @@ function liveOpsHTML(){
  const ps=Object.entries(NET.players).sort((a,b)=>b[1].online-a[1].online).map(([u,p])=>`<option value="${esc(u)}">${esc(p.name||'Player')}${p.online?' (online)':''}</option>`).join('');
  const gs=Object.entries(NET.groups).map(([g,x])=>`<option value="${esc(g)}">${esc(x.name)} (${Object.keys(x.members||{}).length})</option>`).join('');
  return `<h3>Live ops <span class="tagA">ADMIN</span></h3>
+ <div class="row" style="flex-direction:column;align-items:stretch"><textarea id="bcIn" maxlength="300" placeholder="Type a message. Everyone playing right now sees it pop up on their screen."></textarea><button class="go2" id="bcGo">Send to everyone playing</button></div>
  <div class="row"><input id="annIn" maxlength="140" placeholder="Announcement for everyone" style="flex:1" value="${esc((NET.ann&&NET.ann.text)||'')}"><button class="go2" id="annPost">Post</button><button id="annClear">Clear</button></div>
  <div class="row"><span>Luck event</span><select id="lkM"><option>2</option><option>3</option><option>5</option><option>10</option></select><span>× for</span><input type="number" id="lkMin" value="60" min="1" style="width:90px"><span>min</span><button class="go2" id="lkGo">Start</button><button id="lkEnd">End</button></div>
  <div class="row"><span>Gift</span><input type="number" id="gfA" value="1000" min="0" style="width:120px"><span>aura</span><input id="gfN" maxlength="80" placeholder="Note (optional)" style="flex:1"><button class="go2" id="gfGo">Send to everyone</button></div>
@@ -1545,7 +1576,8 @@ const opsDone=m=>{toast('Live ops',m,'#5ef0c0');admPanel()};
 $('adm').addEventListener('submit',e=>{if(e.target.id!=='fbLogin')return;e.preventDefault();e.stopImmediatePropagation();
  firebase.auth().signInWithEmailAndPassword($('fbEm').value.trim(),$('fbPw').value).then(()=>admPanel()).catch(x=>{$('fbErr').textContent='Sign-in failed: '+x.message})},true);
 $('adm').addEventListener('click',e=>{const b=e.target.closest('#liveOps button');if(!b||!NET.on)return;e.stopPropagation();const id=b.id,v=x=>$(x).value,TS=firebase.database.ServerValue.TIMESTAMP;
- if(id==='annPost'){const t=v('annIn').trim().slice(0,140);if(t)ref('live/announce').set({text:t,ts:TS}).then(()=>opsDone('Announcement posted'))}
+ if(id==='bcGo'){const t=v('bcIn').trim().slice(0,300);if(!t)return;const bid='b'+now();Promise.all([ref('live/broadcast').set({text:t,ts:TS,id:bid}),ref('chat/global').push({from:NET.uid,name:String(G.look.name||'Admin').slice(0,24),text:t.slice(0,200),ts:TS,admin:true})]).then(()=>opsDone('Message sent to everyone'))}
+ else if(id==='annPost'){const t=v('annIn').trim().slice(0,140);if(t)ref('live/announce').set({text:t,ts:TS}).then(()=>opsDone('Announcement posted'))}
  else if(id==='annClear')ref('live/announce').remove().then(()=>opsDone('Announcement cleared'));
  else if(id==='lkGo'){const m=+v('lkM'),mins=Math.max(1,+v('lkMin')||60);ref('live/luck').set({mult:m,ends:now()+mins*60e3}).then(()=>opsDone(`×${m} luck for ${mins} min`))}
  else if(id==='lkEnd')ref('live/luck').remove().then(()=>opsDone('Luck event ended'));
@@ -1558,9 +1590,29 @@ $('adm').addEventListener('click',e=>{const b=e.target.closest('#liveOps button'
  else if(id==='chatClear')ref('chat/global').remove().then(()=>opsDone('Chat cleared'));
  else if(id==='fbOut')firebase.auth().signOut().then(()=>{NET.admin=false;admPanel()});
 },true);
+
+let lbSort='score';
+function renderBoard(){
+ $('lbSort').innerHTML=[['score','Mog score'],['rebirths','Rebirths'],['online','Online now']].map(([k,n])=>`<button data-lbs="${k}" class="${lbSort===k?'sel':''}">${n}</button>`).join('');
+ if(!NET.on){$('lbStatus').innerHTML=`<div class="offline">${esc(NET.err||'Connecting…')} The leaderboard needs multiplayer. Your own score: <b>${psl().toFixed(2)}</b> (${esc(rankOf(psl())[1])}).</div>`;$('lb').innerHTML='';return}
+ $('lbStatus').innerHTML='';
+ const all={...(NET.board||{}),...NET.players};
+ let rows=Object.entries(all).filter(([u,p])=>p&&p.name);
+ if(lbSort==='online')rows=rows.filter(([u,p])=>p.online);
+ rows.sort((a,b)=>lbSort==='rebirths'?((+b[1].rebirths||0)-(+a[1].rebirths||0))||((+b[1].score||0)-(+a[1].score||0)):((+b[1].score||0)-(+a[1].score||0)));
+ rows=rows.slice(0,50);
+ $('lb').innerHTML=rows.map(([u,p],i)=>`<div class="lbrow ${u===NET.uid?'me':''}"><span class="pos">${i+1}</span><span class="nm"><span class="dot ${p.online?'live':''}"></span>${esc(p.name)}${u===NET.uid?' <span class="odds2">(you)</span>':''}<br><span class="odds2">${esc(p.rank||'')}${p.record?' · '+esc(p.record):''}</span></span><span class="odds2">${+p.rebirths?'✦ '+(+p.rebirths):''}</span><span class="sc">${(+p.score||0).toFixed(2)}</span></div>`).join('')||'<div class="offline">Nobody on the board yet.</div>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lbs]');if(b){lbSort=b.dataset.lbs;renderBoard()}});
+$('bcOk').addEventListener('click',()=>$('bcast').classList.remove('show'));
+document.addEventListener('click',e=>{if(e.target.id==='rename')askName()});
 netInit();
 let bgHype=0;render();
-if(!G.introDone){setTimeout(()=>{csPlay(csStory);const c0=csCb;csCb=()=>{c0();G.introDone=true;save();if(!G.tutDone)setTimeout(()=>tutShow(0),300)}},300)}else if(!G.tutDone)setTimeout(()=>tutShow(0),300);
+function firstRun(){if(!G.introDone){setTimeout(()=>{csPlay(csStory);const c0=csCb;csCb=()=>{c0();G.introDone=true;save();if(!G.tutDone)setTimeout(()=>tutShow(0),300)}},300)}else if(!G.tutDone)setTimeout(()=>tutShow(0),300)}
+function askName(){$('namebox').classList.add('show');$('nameIn').value=G.named?G.look.name:'';setTimeout(()=>$('nameIn').focus(),50)}
+$('nameForm').addEventListener('submit',e=>{e.preventDefault();const n=$('nameIn').value.replace(/\s+/g,' ').trim();if(n.length<2){$('nameErr').textContent='At least 2 characters.';return}if(!/^[\p{L}\p{N} _.\-']+$/u.test(n)){$('nameErr').textContent='Letters, numbers, spaces and . _ - only.';return}G.look.name=n;const first=!G.named;G.named=true;save();$('namebox').classList.remove('show');render();if(first)firstRun()});
+addEventListener('keydown',e=>{if($('namebox').classList.contains('show')&&e.target.id!=='nameIn')e.stopImmediatePropagation()},true);
+if(!G.named)askName();else firstRun();
 }
 </script>
 </body>
