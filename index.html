@@ -1482,9 +1482,9 @@ function netInit(){
 }
 const ref=p=>NET.db.ref(p);
 function profile(){return{name:String(G.look.name||'Player').slice(0,24),score:+psl().toFixed(2),rank:rankOf(psl())[1],rebirths:G.rebirths||0,record:`${G.w}-${G.l}`,online:true,lastSeen:firebase.database.ServerValue.TIMESTAMP}}
-let profT=null;function pushProfile(){if(!NET.on)return;clearTimeout(profT);profT=setTimeout(()=>ref('players/'+NET.uid).update(profile()).catch(()=>{}),1500)}
+let profT=null;function pushProfile(){if(!NET.on||!G.named)return;clearTimeout(profT);profT=setTimeout(()=>ref('players/'+NET.uid).update(profile()).catch(()=>{}),1500)}
 function netStart(){
- const me=ref('players/'+NET.uid);me.update(profile());me.child('online').onDisconnect().set(false);me.child('lastSeen').onDisconnect().set(firebase.database.ServerValue.TIMESTAMP);
+ const me=ref('players/'+NET.uid);if(G.named)me.update(profile());me.child('online').onDisconnect().set(false);me.child('lastSeen').onDisconnect().set(firebase.database.ServerValue.TIMESTAMP);
  ref('config/admins/'+NET.uid).on('value',v=>{NET.admin=!!v.val();if(tab==='live')renderLive();if($('adm').classList.contains('show')&&admOK)admPanel()});
  ref('players').orderByChild('score').limitToLast(100).on('value',v=>{NET.board=v.val()||{};if(tab==='leaders')renderBoard()});
  ref('live/broadcast').on('value',v=>{const b=v.val();if(!b||!b.id||G.seenBc===b.id)return;const fresh=Math.abs(now()-(b.ts||0))<15*60e3;G.seenBc=b.id;save();if(fresh){$('bcText').textContent=b.text||'';$('bcast').classList.add('show');SFX.ding()}});
@@ -1516,7 +1516,7 @@ function renderLive(){
 function renderPlayers(){
  if(!NET.on){$('plist').innerHTML='';return}
  const memberOf=uid=>Object.entries(NET.groups).filter(([g,x])=>x.members&&x.members[uid]).map(([g,x])=>x.name);
- const ps=Object.entries(NET.players).sort((a,b)=>(b[1].online-a[1].online)||(b[1].score-a[1].score));
+ const ps=Object.entries(NET.players).filter(([u,p])=>p&&p.name&&(p.online||u===NET.uid||now()-(+p.lastSeen||0)<864e5)).sort((a,b)=>(b[1].online-a[1].online)||(b[1].score-a[1].score));
  const nOn=ps.filter(([u,p])=>p.online).length;$('onlineHd').textContent=`Online now · ${nOn}`;
  $('plist').innerHTML=ps.map(([uid,p])=>{const gs=memberOf(uid);return `<div class="prow"><span class="dot ${p.online?'live':''}"></span><span class="sp"><b>${esc(p.name||'Player')}</b>${gs.map(g=>`<span class="tagv">${esc(g)}</span>`).join('')} <span class="odds2">${esc(p.rank||'')} · ${(+p.score||0).toFixed(1)}${p.rebirths?' · ✦'+(+p.rebirths):''}</span></span>${uid!==NET.uid?`<button data-dm="${esc(uid)}">Message</button>`:'<span class="odds2">you</span>'}</div>`}).join('')||'<div class="offline">Nobody here yet.</div>';
 }
@@ -1568,13 +1568,14 @@ function liveOpsHTML(){
  <h3>Special groups</h3>
  <div class="row"><input id="grN" maxlength="24" placeholder="New group name, e.g. VIP" style="flex:1"><button class="go2" id="grNew">Create</button></div>
  <div class="row"><select id="grP" style="flex:1">${ps||'<option value="">No players yet</option>'}</select><select id="grG">${gs||'<option value="">Create a group first</option>'}</select><button class="go2" id="grAdd">Add</button><button id="grRem">Remove</button></div>
+ <div class="row"><button id="plDel" class="warnb">Delete selected player</button><button id="plOld" class="warnb">Delete players offline 1+ day</button></div>
  <div class="row"><button id="chatClear" class="warnb">Clear everyone chat</button><button id="fbOut">Sign out of admin</button></div>`;
 }
 const _admPanel=admPanel;admPanel=function(){_admPanel();const box=$('admBox'),sec=document.createElement('div');sec.id='liveOps';sec.innerHTML=liveOpsHTML();box.insertBefore(sec,box.children[1]);
  const rc=$('rlC');if(rc)rc.onchange=()=>{$('rlI').innerHTML=COS[rc.value].items.map((x,i)=>`<option value="${i}">${esc(x[0])}</option>`).join('')}};
 const opsDone=m=>{toast('Live ops',m,'#5ef0c0');admPanel()};
 $('adm').addEventListener('submit',e=>{if(e.target.id!=='fbLogin')return;e.preventDefault();e.stopImmediatePropagation();
- firebase.auth().signInWithEmailAndPassword($('fbEm').value.trim(),$('fbPw').value).then(()=>admPanel()).catch(x=>{$('fbErr').textContent='Sign-in failed: '+x.message})},true);
+ const oldU=NET.uid;(oldU?ref('players/'+oldU).remove().catch(()=>{}):Promise.resolve()).then(()=>firebase.auth().signInWithEmailAndPassword($('fbEm').value.trim(),$('fbPw').value)).then(()=>admPanel()).catch(x=>{$('fbErr').textContent='Sign-in failed: '+x.message;if(oldU)pushProfile()})},true);
 $('adm').addEventListener('click',e=>{const b=e.target.closest('#liveOps button');if(!b||!NET.on)return;e.stopPropagation();const id=b.id,v=x=>$(x).value,TS=firebase.database.ServerValue.TIMESTAMP;
  if(id==='bcGo'){const t=v('bcIn').trim().slice(0,300);if(!t)return;const bid='b'+now();Promise.all([ref('live/broadcast').set({text:t,ts:TS,id:bid}),ref('chat/global').push({from:NET.uid,name:String(G.look.name||'Admin').slice(0,24),text:t.slice(0,200),ts:TS,admin:true})]).then(()=>opsDone('Message sent to everyone'))}
  else if(id==='annPost'){const t=v('annIn').trim().slice(0,140);if(t)ref('live/announce').set({text:t,ts:TS}).then(()=>opsDone('Announcement posted'))}
@@ -1587,8 +1588,10 @@ $('adm').addEventListener('click',e=>{const b=e.target.closest('#liveOps button'
  else if(id==='grNew'){const n=v('grN').trim().slice(0,24);if(n)ref('groups').push({name:n}).then(()=>opsDone('Group created'))}
  else if(id==='grAdd'||id==='grRem'){const u=v('grP'),g=v('grG');if(!u||!g)return;const on=id==='grAdd'?true:null,nm=on?((NET.players[u]||{}).name||'Player'):null;
   Promise.all([ref(`groups/${g}/members/${u}`).set(nm),ref(`groupsOf/${u}/${g}`).set(on)]).then(()=>opsDone(on?'Added to group':'Removed from group'))}
+ else if(id==='plDel'){const u=v('grP');if(!u||u===NET.uid)return;ref('players/'+u).remove().then(()=>opsDone('Player removed from the list')).catch(x=>toast('Live ops','Could not delete: '+x.message,'#ff8a8a'))}
+ else if(id==='plOld'){const cut=now()-864e5,all={...(NET.board||{}),...NET.players},ids=Object.entries(all).filter(([u,p])=>u!==NET.uid&&p&&!p.online&&(+p.lastSeen||0)<cut).map(([u])=>u);Promise.all(ids.map(u=>ref('players/'+u).remove())).then(()=>opsDone(`Removed ${ids.length} old player${ids.length===1?'':'s'}`)).catch(x=>toast('Live ops','Could not delete: '+x.message,'#ff8a8a'))}
  else if(id==='chatClear')ref('chat/global').remove().then(()=>opsDone('Chat cleared'));
- else if(id==='fbOut')firebase.auth().signOut().then(()=>{NET.admin=false;admPanel()});
+ else if(id==='fbOut')ref('players/'+NET.uid).remove().catch(()=>{}).then(()=>firebase.auth().signOut()).then(()=>{NET.admin=false;admPanel()});
 },true);
 
 let lbSort='score';
