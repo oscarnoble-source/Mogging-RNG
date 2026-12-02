@@ -707,6 +707,59 @@ body.pkflip .wrap{transform:rotate(180deg);transition:transform .8s}body.pkcomic
 #showNav{display:block!important}#showNav .sn1{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#showNav .sn1 button{padding:11px 6px;font-size:14px}
 #showNav .sn2{display:flex;gap:6px;margin-top:8px;padding:6px;border:1px solid #2a2620;border-radius:12px;background:#0b0a08;width:max-content;max-width:100%;overflow-x:auto}#showNav .sn2 button{font-size:13px;padding:7px 12px;border-radius:9px}
 .relrow{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #221f1a}.relrow:first-child{border-top:0}.relst{font-size:12px;padding:3px 9px;border-radius:10px;border:1px solid #6b5628;color:#e8c46f}.relst.on{border-color:#19d38a;color:#19d38a}
+#gag{position:fixed;inset:0;z-index:96;display:none;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#1d1a14,#050505 70%);cursor:pointer;overflow:hidden}#gag.show{display:flex}
+#gag .g-stage{position:relative;width:min(640px,94vw);height:min(340px,52vh);border-bottom:3px solid #3a3226;overflow:hidden}
+#gag .gfig{position:absolute;bottom:0;width:120px;height:170px}#gag .gsvg svg{width:120px;height:170px;display:block}
+#gag .g-cap{text-align:center;margin-top:18px;padding:0 16px;opacity:0;animation:gIn .5s ease forwards 4.6s}#gag .g-k{letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:#e8c46f}
+#gag .g-c{font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,34px);color:#fff;margin:6px 0}#gag .g-s{opacity:.7}#gag .g-tap{opacity:.4;font-size:12px;margin-top:10px}
+#gag .g-pop{position:absolute;font-weight:900;font-size:30px;color:#ffd84d;text-shadow:0 3px 0 #000;opacity:0;transform:scale(.3)}
+@keyframes gIn{to{opacity:1}}@keyframes gPop{0%{opacity:0;transform:scale(.3) rotate(-10deg)}30%{opacity:1;transform:scale(1.2) rotate(4deg)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes gShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* door */
+.g-door .g-door{position:absolute;left:50%;bottom:0;width:90px;height:200px;margin-left:-45px;border:10px solid #7a5230;border-bottom:0;border-radius:6px 6px 0 0;background:#0a0806}
+.g-door .g-crack{position:absolute;inset:0;opacity:0;background:linear-gradient(60deg,transparent 46%,#fff 47%,transparent 49%),linear-gradient(-50deg,transparent 56%,#fff 57%,transparent 59%);animation:gIn .2s forwards 3.6s}
+.g-door .g-walkdoor{left:-140px;animation:gWalkD 3.8s ease-in-out forwards}#gag.g-door .gsvg{transform:scaleX(1.9);transform-origin:center bottom}
+@keyframes gWalkD{0%{left:-140px}35%{left:calc(50% - 160px)}40%{left:calc(50% - 150px)}45%{left:calc(50% - 175px)}60%{left:calc(50% - 175px)}75%{left:calc(50% - 150px)}80%{left:calc(50% - 175px)}100%{left:calc(50% - 175px)}}
+.g-door .g-bonk1{left:calc(50% - 40px);top:20%;animation:gPop .9s 1.35s forwards}.g-door .g-bonk2{left:calc(50% - 10px);top:35%;animation:gPop .9s 2.95s forwards}.g-door .g-sideways{font-size:16px;color:#ccc;left:10%;top:10%;animation:gPop 1.4s 1.9s forwards}
+/* plane */
+.g-plane .g-arch{position:absolute;left:50%;bottom:0;width:110px;height:210px;margin-left:-55px;border:12px solid #8a93a3;border-bottom:0;border-radius:8px 8px 0 0}.g-plane .g-arch span{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.2em;color:#aab}
+.g-plane .g-walkarch{left:-140px;animation:gWalkA 2.2s ease-in-out forwards}@keyframes gWalkA{to{left:calc(50% - 60px)}}
+.g-plane .g-alarm{position:absolute;inset:0;background:#ff2020;opacity:0;animation:gFlash .3s 2.2s 6 alternate}@keyframes gFlash{to{opacity:.35}}
+.g-plane .g-beep{left:50%;top:6%;margin-left:-120px;color:#ff4a4a;animation:gPop 1.6s 2.2s forwards}
+.g-plane .g-cop{position:absolute;right:-90px;bottom:10px;font-size:90px;animation:gCop .6s 2.9s forwards}.g-plane .g-cop span{position:absolute;bottom:100%;right:30px;font-size:14px;background:#fff;color:#111;padding:6px 10px;border-radius:10px;white-space:nowrap;opacity:0;animation:gIn .3s 3.4s forwards}@keyframes gCop{to{right:20px}}
+.g-plane .g-stamp{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%) rotate(-12deg) scale(3);border:5px solid #ff3b3b;color:#ff3b3b;font-weight:900;font-size:28px;padding:6px 16px;opacity:0;animation:gStamp .35s 4.1s forwards}@keyframes gStamp{to{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}}
+/* ceiling */
+.g-ceil .g-ceil{position:absolute;left:0;right:0;top:60px;height:14px;background:#4a4030}.g-ceil .g-lamp{position:absolute;left:58%;top:14px;font-size:30px;transform-origin:top center;animation:gSwing 1s 1.6s 3 ease-in-out}@keyframes gSwing{25%{transform:rotate(25deg)}75%{transform:rotate(-25deg)}}
+.g-ceil .g-tall{left:calc(50% - 60px);animation:gGrow 1.6s ease-in forwards}@keyframes gGrow{0%{transform:scaleY(1);transform-origin:bottom}80%{transform:scaleY(1.62);transform-origin:bottom}90%{transform:scaleY(1.55);transform-origin:bottom}100%{transform:scaleY(1.6);transform-origin:bottom}}
+.g-ceil .g-bonk3{left:calc(50% + 30px);top:68px;animation:gPop 1s 1.3s forwards}.g-ceil .g-stars{position:absolute;left:calc(50% - 30px);top:70px;font-size:28px;opacity:0;animation:gSpinS 1.2s 1.9s 3 linear}@keyframes gSpinS{0%{opacity:1;transform:rotate(0) translateX(20px)}100%{opacity:1;transform:rotate(360deg) translateX(20px)}}
+/* mirror */
+.g-mirror .g-mirror{position:absolute;right:12%;bottom:30px;width:120px;height:190px;border:8px solid #c9a24a;border-radius:60px 60px 10px 10px;background:linear-gradient(135deg,#9fb6c9,#3a4b5c 60%,#cfe 100%)}
+.g-mirror .g-crack2{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 40% 35%,transparent 8px,#fff 9px,transparent 11px),linear-gradient(20deg,transparent 47%,#fff 48%,transparent 50%),linear-gradient(110deg,transparent 47%,#fff 48%,transparent 50%),linear-gradient(-30deg,transparent 47%,#fff 48%,transparent 50%);animation:gIn .1s 2.8s forwards}
+.g-mirror .g-left,.g-voice .g-left,.g-rizz .g-left{left:12%}.g-mirror .g-laser{position:absolute;left:calc(12% + 75px);top:calc(100% - 140px);height:4px;width:0;background:#ff2d2d;box-shadow:0 0 12px #ff2d2d,0 -14px 0 #ff2d2d,0 -14px 12px #ff2d2d;animation:gLaser .8s 1.8s forwards}@keyframes gLaser{to{width:52%}}
+.g-mirror .g-crash{right:14%;top:20%;animation:gPop 1s 2.8s forwards}.g-mirror.show .g-stage{animation:gShake .3s 2.8s 3}
+/* voice */
+.g-voice .g-bubble{position:absolute;left:calc(12% + 110px);bottom:150px;background:#fff;color:#111;font-weight:800;padding:6px 12px;border-radius:12px;opacity:0;animation:gIn .3s .8s forwards}
+.g-voice .g-waves b{position:absolute;left:calc(12% + 60px);bottom:90px;width:30px;height:30px;border:3px solid #9fd0ff;border-radius:50%;opacity:0;animation:gWave 1.4s 1.2s infinite}.g-voice .g-waves b:nth-child(2){animation-delay:1.5s}.g-voice .g-waves b:nth-child(3){animation-delay:1.8s}@keyframes gWave{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(14)}}
+.g-voice .g-cars{position:absolute;right:4%;bottom:6px;font-size:34px;animation:gShake .15s 1.8s 14}.g-voice .g-glass{position:absolute;right:20%;top:12%;font-size:40px;opacity:0;animation:gPop 1.2s 2.4s forwards}.g-voice.show .g-stage{animation:gShake .12s 1.6s 12}
+/* rizz */
+.g-rizz .g-phone{position:absolute;left:58%;bottom:40px;font-size:80px;animation:gShake .1s 1s 25}.g-rizz .g-badge{position:absolute;top:0;right:-20px;background:#ff3b3b;color:#fff;font-size:14px;font-weight:800;border-radius:10px;padding:2px 6px;animation:gPop 4s 1s forwards}
+.g-rizz .g-hearts i{position:absolute;left:calc(58% + 30px);bottom:100px;font-size:26px;font-style:normal;opacity:0;animation:gFly 1.6s calc(1s + var(--d)) infinite}@keyframes gFly{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),-200px)}}
+.g-rizz .g-boom{left:56%;top:30%;font-size:40px;animation:gPop 1.2s 3.4s forwards}
+/* lift */
+.g-lift .g-lift{position:absolute;left:50%;bottom:0;width:300px;height:230px;margin-left:-150px;border:6px solid #8a93a3;border-bottom:0;background:#121417}.g-lift .g-lift span{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:#aab}
+.g-lift .g-mid,.g-smile .g-mid{left:calc(50% - 60px)}.g-lift .g-ppl{position:absolute;left:50%;bottom:0;width:300px;margin-left:-150px;display:flex;justify-content:space-between;padding:0 4px;line-height:1}
+.g-lift .g-ppl i{font-size:50px;font-style:normal;transform-origin:right bottom;animation:gFaint .5s forwards}.g-lift .g-ppl i:nth-child(1){animation-delay:1.8s}.g-lift .g-ppl i:nth-child(2){animation-delay:2.2s}.g-lift .g-ppl i:nth-child(3){animation-delay:2.6s}.g-lift .g-ppl i:nth-child(4){animation-delay:3s}
+@keyframes gFaint{to{transform:rotate(90deg)}}.g-lift .g-ppl i:nth-child(odd){animation-name:gFaint2;transform-origin:left bottom}@keyframes gFaint2{to{transform:rotate(-90deg)}}
+.g-lift .g-mist{position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,rgba(180,140,255,.5),transparent 60%);opacity:0;animation:gIn 1.4s .6s forwards}
+/* smile */
+.g-smile .g-shine{position:absolute;left:50%;top:28%;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff;box-shadow:0 0 60px 30px #fff;opacity:0;animation:gBlind 2s 1.2s forwards}@keyframes gBlind{30%{opacity:1;transform:scale(1)}60%{opacity:1;transform:scale(30)}100%{opacity:0;transform:scale(30)}}
+.g-smile .g-crowd,.g-smile .g-crowd2{position:absolute;bottom:0;left:4%;right:4%;display:flex;justify-content:space-between;font-size:46px}.g-smile .g-crowd i,.g-smile .g-crowd2 i{font-style:normal;width:60px;text-align:center}
+.g-smile .g-crowd{left:0;right:auto;width:100%;justify-content:space-around}.g-smile .g-crowd2{left:0;right:auto;width:100%;justify-content:space-around;opacity:0;animation:gIn .3s 2.6s forwards}.g-smile .g-crowd{animation:gOut .1s 2.6s forwards}@keyframes gOut{to{opacity:0}}
+.g-smile .g-crowd i:nth-child(2),.g-smile .g-crowd i:nth-child(3),.g-smile .g-crowd2 i:nth-child(2),.g-smile .g-crowd2 i:nth-child(3){visibility:hidden}
+#xbar .snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}#xbar .snow i{position:absolute;top:-20px;color:#fff;opacity:.75;font-style:normal;animation:xSnow linear infinite}@keyframes xSnow{to{transform:translate(30px,110vh) rotate(360deg)}}
+#xbar .xban{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:15;background:linear-gradient(90deg,#8a0f1f,#c8102e,#1f6b3a);color:#fff;padding:7px 16px;border-radius:20px;font-size:13px;box-shadow:0 4px 18px rgba(200,16,46,.45);white-space:nowrap}
+body.xmas .top{margin-top:34px}
+.ldgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}.ldgrid button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border-left:4px solid var(--lc);padding:7px 9px}.ldgrid small{opacity:.6;font-size:11px}
 </style>
 </head>
 <body>
@@ -756,7 +809,7 @@ body.pkflip .wrap{transform:rotate(180deg);transition:transform .8s}body.pkcomic
   <section class="card"><h2>Rarity index</h2><p class="note" style="margin:0 0 8px">All 200 rarity classes. Every feature has its own name for each class (a Gigachad-class jaw is a "Gigachad Jawline", a Diamond-class nose is a "Diamond Nose", and lower classes get names like Chiselled, Hunter or Coat-Hanger). A coloured cell means you have pulled that class on something; the number is how many times.</p><div class="scroll" id="rindex"></div></section>
   <section class="card" style="margin-top:14px"><h2>Features</h2><div class="scroll" id="cindex"></div></section>
  </div>
- <p class="note">Progress saves in this browser. Press Space or R to roll. <span style="opacity:.6">· Version: 2 Dec, one-by-one releases</span></p>
+ <p class="note">Progress saves in this browser. Press Space or R to roll. <span style="opacity:.6">· Version: 2 Dec, more items</span></p>
 </div>
 <aside class="drawer" id="drawer" aria-label="Customise"><div class="dhead"><h2>Customise</h2><button id="dclose">Done</button></div><nav class="ctabs" id="ctabs"></nav><div class="cust" id="cust"></div></aside>
 <div id="toast" aria-live="polite"></div>
@@ -832,7 +885,9 @@ PARTN.spose=['Slouched','Stiff','Awkward','Casual','Relaxed','Chin-Up','Confiden
 for(const k in PARTN)PARTN[k]=PARTN[k].concat(TOP);
 const FRAG=[['Lynx Africa','the school changing room classic. A rite of passage.'],['Old Spice Original','smells like your grandad, in a good way.'],['Brut','a bold choice from another era.'],['Nautica Voyage','the cheap compliment getter everyone starts with.'],['Davidoff Cool Water','fresh, aquatic, very 90s.'],['CK One','clean and simple. Anyone can wear it.'],['Acqua di Giò','the summer staple. Safe, fresh and liked by everyone.'],['Versace Eros','sweet mint and vanilla. Built for the club.'],['1 Million','the gold bar bottle. Loud and sweet.'],['Le Male','the sailor-torso bottle. Warm, sweet lavender.'],['YSL Y','fresh and sharp. The office crowd loves it.'],['Prada L\'Homme','soft, powdery, smells like money.'],['Bleu de Chanel','smooth and classy. Fits anywhere.'],['Dior Sauvage','the most complimented scent in the room.'],['Tom Ford Oud Wood','smoky, rich and quietly expensive.'],['Le Labo Santal 33','the creamy sandalwood everyone asks about.'],['Parfums de Marly Layton','warm apple and vanilla. A niche crowd-pleaser.'],['Creed Aventus','the legendary pineapple. The king of compliments.'],['Baccarat Rouge 540','sweet, airy and unmistakable. People follow the trail.'],['Clive Christian No. 1','one of the most expensive scents ever made.']];
 const FRAG_C=['Sample','Tester','Travel Spray','After Shave','Cologne','Eau de Toilette','Eau de Parfum','Parfum','Elixir','Extrait'];
-const TN=(k,ti)=>{if(!ti)return 'Untouched';if(ti>200)return k==='scent'?TIERS[ti].n+' '+FRAG[19][0]:TIERS[ti].n;if(k==='scent'){const f=Math.floor((ti-1)/10);return FRAG[f][0]+' '+FRAG_C[(ti-1)%10]}const f=Math.floor((ti-1)/10),g=(ti-1)%10;return GRADE[g]+' '+(k==='necklen'&&ti%2?PARTN.necklenS:PARTN[k])[f]};
+const FRAG2=[['Lynx Black','the upgrade every Year 9 makes.'],['Old Spice Wolfthorn','smells like a lumberjack who moisturises.'],['Adidas Team Force','the PE changing room, but stronger.'],['Hollister Wave','the beach in a bottle. A cheap one.'],['Abercrombie Fierce','you can smell the shop from the car park.'],['Hugo Boss Bottled','the office guy who always smells nice.'],['Armani Code','date night, every night.'],['Jean Paul Gaultier Ultra Male','sweet, loud and proud of it.'],['Paco Rabanne Invictus','smells like winning a trophy.'],['Valentino Born in Roma','the club compliment machine.'],['Dior Homme Intense','iris and class. Very grown up.'],['Azzaro The Most Wanted','sweet spice that turns heads.'],['Chanel Allure Homme Sport','fresh, clean and expensive.'],['Dior Sauvage Elixir','Sauvage, but it went to the gym.'],['Tom Ford Tobacco Vanille','a gentleman\'s club in a bottle.'],['Maison Margiela By the Fireplace','cosy, smoky and impossible to forget.'],['Parfums de Marly Herod','tobacco and cinnamon royalty.'],['Creed Silver Mountain Water','fresh mountain air, for the rich.'],['Xerjoff Naxos','honey, tobacco and Italian luxury.'],['Roja Dove Elysium','the price of a used car per bottle.']];
+const fragOf=ti=>{const f=Math.floor((ti-1)/10),g=(ti-1)%10;return g>=5&&relOn('items2')?FRAG2[f]:FRAG[f]};
+const TN=(k,ti)=>{if(!ti)return 'Untouched';if(ti>200)return k==='scent'?TIERS[ti].n+' '+FRAG[19][0]:TIERS[ti].n;if(k==='scent'){return fragOf(ti)[0]+' '+FRAG_C[(ti-1)%10]}const f=Math.floor((ti-1)/10),g=(ti-1)%10;return GRADE[g]+' '+(k==='necklen'&&ti%2?PARTN.necklenS:PARTN[k])[f]};
 
 /* ---------- rollable features ---------- */
 const ITEMS=[
@@ -845,7 +900,7 @@ const ITEMS=[
  {k:'voice',n:'Voice',c:'Aura',s:{aura:.7}},{k:'drip',n:'Drip',c:'Aura',s:{aura:.8}},{k:'scent',n:'Fragrance',c:'Aura',s:{aura:.5}},{k:'conf',n:'Confidence',c:'Aura',s:{aura:.8,eyes:.1}},{k:'rizz',n:'Rizz',c:'Aura',s:{aura:.9}}];
 /* Admin-released features (update 1). They only join the game once an admin releases them. */
 const NEWF=[{k:'marks',n:'Freckles & marks',c:'Skin & hair',s:{skin:.3,aura:.2}},{k:'hmut',n:'Hair colour',c:'Skin & hair',s:{skin:.3,aura:.3}},{k:'spose',n:'Signature pose',c:'Aura',s:{aura:.6}}],NEWK=NEWF.map(f=>f.k),REL_ID='u1';
-const UPDATES=[{id:'f_marks',n:'Freckles & marks',d:'A new feature to roll for: freckles, beauty marks and golden freckles'},{id:'f_hmut',n:'Hair colour',d:'A new feature to roll for: platinum, silver, anime blue, liquid gold and galaxy hair'},{id:'f_spose',n:'Signature pose',d:'A new feature to roll for: your character\'s signature expression'},{id:'shrine',n:'Shrine',d:'Build a statue of your face for +5% luck per level'},{id:'advent',n:'Advent calendar',d:'A door to open every day of December'}];
+const UPDATES=[{id:'f_marks',n:'Freckles & marks',d:'A new feature to roll for: freckles, beauty marks and golden freckles'},{id:'f_hmut',n:'Hair colour',d:'A new feature to roll for: platinum, silver, anime blue, liquid gold and galaxy hair'},{id:'f_spose',n:'Signature pose',d:'A new feature to roll for: your character\'s signature expression'},{id:'shrine',n:'Shrine',d:'Build a statue of your face for +5% luck per level'},{id:'advent',n:'Advent calendar',d:'A door to open every day of December'},{id:'silly',n:'Silly cutscenes',d:'Funny scenes when your features get ridiculously good'},{id:'items2',n:'New colognes & gear',d:'20 new colognes plus 54 new outfits, shoes, cars, watches, phones, chains and shades'}];
 try{if(localStorage.getItem('mogRel_u1')==='1'){['f_marks','f_hmut','f_spose'].forEach(k=>localStorage.setItem('mogRel_'+k,'1'));localStorage.removeItem('mogRel_u1')}}catch(e){}
 function relOn(id){try{return localStorage.getItem('mogRel_'+id)==='1'}catch(e){return false}}
 NEWF.forEach(f=>{if(relOn('f_'+f.k))ITEMS.push(f)});
@@ -909,6 +964,8 @@ const cosTag=x=>x[4]===2?'Season':'Limited';
 [['Ray-Ban Wayfarer','#1b1b1b',18,'shades'],['Ray-Ban Aviator','#c8a24a',40,'avi'],['Oakley Radar EV','#ff8a1f',90,'visor'],['Gentle Monster','#2a2a30',220,'shades'],['Prada Linea Rossa','#d00000',600,'shades'],['Cartier Santos','#e2b13c',2500,'avi'],['Chrome Hearts','#c9cdd3',9000,'clear']].forEach(([n,c,o,st])=>{const x=[n,c,o,st,0,1];COS.shades.items.push(x)});
 for(const k of COSK){const it=COS[k].items,S=it.reduce((a,x)=>a+(x[2]?1/x[2]:0),0);it.forEach(x=>{x.odds=x[2]?nice(COS_DROP*COSACT.length*S*x[2]):0})}
 const cosOdds=(cat,i)=>COS[cat].items[i].odds||0;
+const XMAS=[['aura','Peppermint Cologne','#7dffb0',null,200],['kicks','Elf Shoes','#1f8a3a','#c8102e',300],['phone','Elf on the Shelf Phone','#c8102e','iphone',500],['watch','Santa Watch','#c8102e','steel',800],['hstyle','Santa Hat','#c8102e','santa',1200],['fit','Santa Suit','#c8102e','suit',2000],['car',"Santa's Sleigh",'#b3122e','sleigh',5000]];
+XMAS.forEach(([c,n,col,st])=>{const x=[n,col,0,st,1];x.odds=0;COS[c].items.push(x);LIMITED.push([c,n,col,st])});
 const LOOK={skin:['#f6d7c3','#ecc2a0','#d9a47a','#b97f55','#8e5a36','#5e3a22'],hair:['Buzz','Short','Curly','Long','Bald'],hcol:['#16110d','#3a2618','#6a4424','#c9a05a','#b8452f','#d8d8dc'],iris:['#4b3020','#7a5a2a','#3f7a4a','#3f7bff','#8a9aa8','#7ff6ff'],beard:['None','Stubble','Short beard']};
 const SIGNS=[n=>`"${n.nick}" MOGS`,()=>'10/10 NO NOTES',()=>'JAWLINE CUT MY HAND',()=>'ROLL AGAIN!',n=>`${n.name} IS MY BIAS`,()=>'1 IN 100M OR BUST',()=>'HI MUM!',()=>'HUNTER EYES PLS',n=>`${n.nick} > EVERYONE`,()=>'FRAME-MOGGED'];
 const famWord=(k,ti=G.eq[k])=>!ti?'':ti>200?TIERS[ti].n:(k==='necklen'&&ti%2?PARTN.necklenS:PARTN[k])[Math.floor((ti-1)/10)];
@@ -1125,6 +1182,7 @@ function figure(id,opt={}){
  else if(HST==='slick')HR=`<path d="${cap(ht-6)}" fill="${hc}"/>${[-14,-4,6,16].map(d=>`<path d="M${120+d} ${hl+2} Q${120+d*1.4} ${ht+14} ${120+d*.6} ${ht+2}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>`).join('')}`;
  else if(HST==='wolf')HR=`<path d="${cap(ht-2,4)}" fill="${hc}"/>`+[-1,1].map(s=>`<path d="M${X(cw+4,s)} ${hl} Q${X(cw+12,s)} 118 ${X(cw+2,s)} 138 L${X(cw-4,s)} 126 L${X(cw-2,s)} 112 L${X(cw-8,s)} 100 Z" fill="${hc}"/>`).join('');
  else if(HST==='bun')HR=`<circle cx="120" cy="${ht-4}" r="${11+3*v}" fill="${hc}" stroke="${mix(hc,'#000000',.3)}"/><path d="${cap(ht+4)}" fill="${hc}"/>`;
+ else if(HST==='santa')HR=`<path d="${cap(ht+6)}" fill="${mix(LOOK.hcol[L.hcol]||'#3a2414','#000000',.1)}"/><path d="M${X(cw+4,-1)} ${hl-2} C${X(cw-2,-1)} ${ht-30} ${120+12} ${ht-48} ${120+cw+26} ${ht+14} L${X(cw+4,1)} ${hl-2} Z" fill="#c8102e" stroke="#120d0e" stroke-width="2.5" stroke-linejoin="round"/><rect x="${X(cw+9,-1)}" y="${hl-12}" width="${2*cw+18}" height="17" rx="8.5" fill="#f6f6f2" stroke="#120d0e" stroke-width="2"/><circle cx="${120+cw+26}" cy="${ht+16}" r="9" fill="#f6f6f2" stroke="#120d0e" stroke-width="2"/>`;
  else if(HST==='long')HR=`<path d="${cap(ht-2)}" fill="${hc}"/>`+[-1,1].map(s=>`<path d="M${X(cw+4,s)} ${hl+4} Q${X(cw+10,s)} 140 ${X(cw+6,s)} 190 L${X(cw-4,s)} 186 Q${X(cw-2,s)} 140 ${X(cw-6,s)} ${hl+6}Z" fill="${hc}"/>`).join('');
  else HR=`<path d="${cap(ht+2)}" fill="${hc}"/><path d="M${X(cw*.6,-1)} ${hl-1} Q120 ${hl+6} ${X(cw*.6,1)} ${hl-1}" fill="none" stroke="${hc}" stroke-width="5" stroke-linecap="round"/>`;
  if(HST!=='bald'&&HST!=='buzz')HR+=`<path d="M${X(cw*.3,-1)} ${ht+8} Q120 ${ht+3} ${X(cw*.5,1)} ${ht+12}" fill="none" stroke="#fff" stroke-opacity="${.06+.22*v}" stroke-width="3" stroke-linecap="round"/>`;
@@ -2088,7 +2146,7 @@ function renderShelf(){const el=$('shelf');if(!el)return;const wf=wornFam(),li=l
  <div><span class="odds2">Compliments</span><br><b id="compN">${fmt(Math.floor(G.comp))}</b> <span class="odds2" id="compR">+${compRate().toFixed(1)}/min</span></div>
  <div><span class="odds2">Collected</span><br><b>${n}/20</b></div></div><div class="shelf">`;
  FRAG.forEach(([nm,ds],f)=>{const b=owned[f],worn=f===wf,lay=G.layer===f&&!!li,odd=TIERS[f*10+1].o;
-  h+=`<div class="btl ${worn?'worn':''} ${lay?'lay':''} ${b?'':'no'}" title="${b?esc(nm+': '+ds):'Not found yet'}">${bottleSVG(f,b)}<b>${b?esc(nm):'???'}</b><span class="odds2">${b?esc(FRAG_C[(b-1)%10]):'from 1 in '+short(odd)}</span>
+  h+=`<div class="btl ${worn?'worn':''} ${lay?'lay':''} ${b?'':'no'}" title="${b?esc(fragOf(b)[0]+': '+fragOf(b)[1]):'Not found yet'}">${bottleSVG(f,b)}<b>${b?esc(fragOf(b)[0]):'???'}</b><span class="odds2">${b?esc(FRAG_C[(b-1)%10]):'from 1 in '+short(odd)}</span>
   ${b?(worn?'<span class="tag">Wearing</span>':lay?`<button data-unlayer="1">Remove layer</button>`:`<div class="bb"><button data-wear="${f}">Wear</button>${wf>=0?`<button data-layer="${f}">Layer</button>`:''}</div>`):''}</div>`});
  h+=`</div><h4 style="margin:16px 0 6px">Combos</h4><div class="combos">${COMBOS.map(c=>{const k=G.combos.includes(c[2]);return `<span class="${k?'got':''}">${k?`<b>${esc(c[2])}</b> ${esc(FRAG[c[0]][0])} + ${esc(FRAG[c[1]][0])} · ${c[3]}× luck`:'??? Undiscovered combo'}</span>`}).join('')}</div>
  <p class="note">Wear any fragrance you've pulled, then layer a second one on top. Some pairs make a secret combo with bonus luck and compliments. Rarer and stronger scents earn compliments faster while you play.</p>`;
@@ -2102,7 +2160,7 @@ const COMP_LOW=['A Year 9 student nodded at you with respect.','Someone said "is
 let compTick=0,compNext=Date.now()+150e3;
 setInterval(()=>{if(document.hidden||!G.named)return;const r=compRate();if(!r)return;G.comp=(G.comp||0)+r/12;
  if(++compTick%6===0){save();const a=$('compN');if(a){a.textContent=fmt(Math.floor(G.comp));$('compR').textContent=`+${r.toFixed(1)}/min`}}
- if(Date.now()>compNext&&!cutOpen){compNext=Date.now()+(120+Math.random()*150)*1e3;const f=wornFam(),L=f<3?COMP_LOW:COMP_LINES;coachMsg=`${L[Math.floor(Math.random()*L.length)]} (${FRAG[f][0]}). Compliments are adding up.`}},5000);
+ if(Date.now()>compNext&&!cutOpen){compNext=Date.now()+(120+Math.random()*150)*1e3;const f=wornFam(),L=f<3?COMP_LOW:COMP_LINES;coachMsg=`${L[Math.floor(Math.random()*L.length)]} (${fragOf(G.eq.scent)[0]}). Compliments are adding up.`}},5000);
 
 // ===== Real brands: watches, sneakers, cars (+ sunglasses in eyewear) =====
 const FLEXC=['watch','kicks','car','phone'];
@@ -2118,7 +2176,7 @@ function watchSVG(x){const st=x[3],d=x[1],strap={digital:'#1c1c1e',smart:'#1c1c1
 function kickSVG(x){const c=x[1],a=x[3]||'#d00000',croc=/Crocs/.test(x[0]),sole=/Samba|Chuck|Vans/.test(x[0])?'#c9a87a':'#f7f7f2';
  if(croc)return `<svg viewBox="0 0 80 44"><path d="M8 30 Q8 14 26 12 L46 12 Q72 14 74 30 Z" fill="${c}" stroke="rgba(0,0,0,.4)"/><rect x="6" y="30" width="70" height="7" rx="3" fill="${mix(c,'#000000',.2)}"/>${[[30,20],[38,18],[46,19],[54,21],[62,24]].map(([cx,cy])=>`<circle cx="${cx}" cy="${cy}" r="2" fill="${mix(c,'#000000',.35)}"/>`).join('')}<path d="M12 22 Q6 12 16 10" fill="none" stroke="${mix(c,'#000000',.3)}" stroke-width="3"/></svg>`;
  return `<svg viewBox="0 0 80 44"><path d="M6 30 L8 16 Q10 8 20 8 L30 8 Q34 16 44 18 L64 22 Q76 25 76 31 L76 33 L6 33 Z" fill="${c}" stroke="rgba(0,0,0,.45)"/><path d="M22 20 Q40 30 66 24" fill="none" stroke="${a}" stroke-width="3.2" stroke-linecap="round"/><path d="M30 8 L40 18" stroke="rgba(0,0,0,.25)"/><rect x="5" y="32" width="72" height="6" rx="2.5" fill="${sole}" stroke="rgba(0,0,0,.3)"/></svg>`}
-function carSVG(x){const c=x[1],s=x[3]||'sedan',win='#1c2633',w=(cx)=>`<circle cx="${cx}" cy="40" r="7.5" fill="#151515"/><circle cx="${cx}" cy="40" r="3.6" fill="#b8bec6"/>`;
+function carSVG(x){if(x[3]==='sleigh')return `<svg viewBox="0 0 120 50"><ellipse cx="60" cy="47" rx="54" ry="2.5" fill="rgba(0,0,0,.35)"/><path d="M10 42 H104 Q114 42 114 34" fill="none" stroke="#e2b13c" stroke-width="3" stroke-linecap="round"/><path d="M24 40 V34 M80 40 V34" stroke="#e2b13c" stroke-width="2.5"/><path d="M14 34 Q10 14 26 12 L34 22 L92 22 Q104 22 104 34 Z" fill="${x[1]}" stroke="rgba(0,0,0,.5)" stroke-width="1.5"/><path d="M30 26 H96" stroke="#e2b13c" stroke-width="2"/><rect x="58" y="10" width="22" height="14" rx="3" fill="#2f8b5f" stroke="rgba(0,0,0,.4)"/><path d="M69 10 V24 M58 17 H80" stroke="#e2b13c" stroke-width="2"/></svg>`;const c=x[1],s=x[3]||'sedan',win='#1c2633',w=(cx)=>`<circle cx="${cx}" cy="40" r="7.5" fill="#151515"/><circle cx="${cx}" cy="40" r="3.6" fill="#b8bec6"/>`;
  const body={hatch:`M8 38 L8 26 Q10 20 22 19 L36 10 L70 10 L84 20 Q104 22 110 28 L112 38 Z`,sedan:`M6 38 L6 28 Q8 22 22 21 L38 11 L74 11 L90 21 Q108 22 114 29 L114 38 Z`,suv:`M6 38 L6 16 Q6 8 14 8 L86 8 L96 20 Q110 22 114 28 L114 38 Z`,sport:`M4 38 L6 29 Q10 24 30 21 L48 13 L78 13 L94 22 Q112 24 116 31 L116 38 Z`,hyper:`M3 38 L5 31 Q12 26 34 23 L52 15 L76 15 L92 24 Q112 26 117 33 L117 38 Z`}[s];
  const glass={hatch:`M38 13 L68 13 L80 20 L30 20 Z`,sedan:`M40 14 L72 14 L85 21 L32 21 Z`,suv:`M14 11 L84 11 L92 20 L14 20 Z`,sport:`M50 16 L76 16 L88 22 L40 22 Z`,hyper:`M54 18 L74 18 L86 24 L44 24 Z`}[s];
  return `<svg viewBox="0 0 120 50"><ellipse cx="60" cy="47" rx="54" ry="2.5" fill="rgba(0,0,0,.35)"/><path d="${body}" fill="${c}" stroke="rgba(0,0,0,.45)"/><path d="${glass}" fill="${win}" opacity=".9"/><path d="M10 31 H112" stroke="rgba(255,255,255,.18)"/><rect x="${s==='suv'?104:108}" y="27" width="6" height="3" rx="1" fill="#ffe7a8"/>${w(28)}${w(92)}</svg>`}
@@ -2378,14 +2436,14 @@ function renderCorners(){const m=$('minifig');if(!m)return;
  const put=(e,h,t)=>{if(e.dataset.h!==h){e.innerHTML=h;e.dataset.h=h;e.title=t}};
  const empty=(ic,n,sub)=>`<div class="nowatch">${ic}</div><b>${n}</b><small>${sub}</small>`;
  const f=wornFam();
- put(slot('corner cornerL'),f>=0?`${bottleSVG(f,true)}<b>${esc(FRAG[f][0])}</b><small>${esc(FRAG_C[(G.eq.scent-1)%10])}${G.layer!=null&&layerInfo()?' + '+esc(FRAG[G.layer][0]):''}</small>`:`${bottleSVG(0,false)}<b>No fragrance</b><small>Roll to find one</small>`,f>=0?TN('scent',G.eq.scent):'No fragrance');
- const it=(c)=>{const i=G.cosSel[c]||0,x=COS[c].items[i];return x&&x[2]?[x,i]:null};
- const w=it('watch');put(slot('corner cornerR'),w?`${watchSVG(w[0])}<b>${esc(w[0][0])}</b><small>1 in ${short(cosOdds('watch',w[1]))}</small>`:empty('⌚','No watch','Drops while rolling'),w?w[0][0]:'No watch');
- const k=it('kicks');put(slot('corner cornerBL'),k?`${kickSVG(k[0])}<b>${esc(k[0][0])}</b><small>1 in ${short(cosOdds('kicks',k[1]))}</small>`:empty('👟','Barefoot','Drops while rolling'),k?k[0][0]:'No sneakers');
- const g=it('shades');put(slot('corner cornerBR'),g?`${shadesSVG(g[0])}<b>${esc(g[0][0])}</b><small>1 in ${short(cosOdds('shades',g[1]))}</small>`:empty('🕶','No shades','Drops while rolling'),g?g[0][0]:'No sunglasses');
- const ph=it('phone');put(slot('corner cornerR2'),ph?`${phoneSVG(ph[0])}<b>${esc(ph[0][0])}</b><small>1 in ${short(cosOdds('phone',ph[1]))}</small>`:empty('📵','No phone','Drops while rolling'),ph?ph[0][0]:'No phone');
+ put(slot('corner cornerL'),f>=0?`${bottleSVG(f,true)}<b>${esc(fragOf(G.eq.scent)[0])}</b><small>${esc(FRAG_C[(G.eq.scent-1)%10])}${G.layer!=null&&layerInfo()?' + '+esc(FRAG[G.layer][0]):''}</small>`:`${bottleSVG(0,false)}<b>No fragrance</b><small>Roll to find one</small>`,f>=0?TN('scent',G.eq.scent):'No fragrance');
+ const it=(c)=>{const i=G.cosSel[c]||0,x=COS[c].items[i];return x&&(x[2]||x[4])?[x,i]:null};const oddsTxt=(c,i)=>{const x=COS[c].items[i];return x[4]?cosTag(x):'1 in '+short(cosOdds(c,i))};
+ const w=it('watch');put(slot('corner cornerR'),w?`${watchSVG(w[0])}<b>${esc(w[0][0])}</b><small>${oddsTxt('watch',w[1])}</small>`:empty('⌚','No watch','Drops while rolling'),w?w[0][0]:'No watch');
+ const k=it('kicks');put(slot('corner cornerBL'),k?`${kickSVG(k[0])}<b>${esc(k[0][0])}</b><small>${oddsTxt('kicks',k[1])}</small>`:empty('👟','Barefoot','Drops while rolling'),k?k[0][0]:'No sneakers');
+ const g=it('shades');put(slot('corner cornerBR'),g?`${shadesSVG(g[0])}<b>${esc(g[0][0])}</b><small>${oddsTxt('shades',g[1])}</small>`:empty('🕶','No shades','Drops while rolling'),g?g[0][0]:'No sunglasses');
+ const ph=it('phone');put(slot('corner cornerR2'),ph?`${phoneSVG(ph[0])}<b>${esc(ph[0][0])}</b><small>${oddsTxt('phone',ph[1])}</small>`:empty('📵','No phone','Drops while rolling'),ph?ph[0][0]:'No phone');
  const fi=G.cosSel.fit||0,fx=COS.fit.items[fi];put(slot('corner cornerL2'),`${shirtSVG(fx)}<b>${esc(fx[0])}</b><small>${fx[2]?'1 in '+short(cosOdds('fit',fi)):fx[4]?cosTag(fx):'Starter fit'}</small>`,fx[0]);
- const c=it('car');put(slot('carbar'),(c?`${carSVG(c[0])}<div class="cbx"><b>${esc(c[0][0])}</b><small>1 in ${short(cosOdds('car',c[1]))} · parked outside</small></div>`:`<div class="nocar">🚶</div><div class="cbx"><b>Walking</b><small>Cars drop while rolling</small></div>`),c?c[0][0]:'No car');
+ const c=it('car');put(slot('carbar'),(c?`${carSVG(c[0])}<div class="cbx"><b>${esc(c[0][0])}</b><small>${oddsTxt('car',c[1])} · parked outside</small></div>`:`<div class="nocar">🚶</div><div class="cbx"><b>Walking</b><small>Cars drop while rolling</small></div>`),c?c[0][0]:'No car');
 }
 function todPhase(){const d=new Date(),h=d.getHours()+d.getMinutes()/60;return h>=5&&h<8?['dawn','Sunrise','☀']:h>=8&&h<17?['day','Daytime','☀']:h>=17&&h<20?['sunset','Golden hour','☀']:['night','Night','☾']}
 function applyTod(){const [k,n]=todPhase(),t=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
@@ -2523,6 +2581,17 @@ const PRICE={'Casio F-91W':20,'Apple Watch':400,'Seiko 5':300,'Tissot PRX':650,'
  'Tank Top':10,'Essentials Tee':55,'Balenciaga Logo Tee':650,'Nike Tech Fleece Hoodie':150,"Levi's Trucker Jacket":90,'Stone Island Turtleneck':450,'AllSaints Leather Jacket':600,'Ralph Lauren Knit Polo':250,'Loro Piana Linen Shirt':1200,'Tom Ford Suit':6000,'Dior White Tuxedo':8000,'Gucci Fur Coat':25000,'Palm Angels Hoodie':600,'Corteiz Jacket':250,'Prada Re-Nylon Jacket':2500,'Varsity Jacket':300,'Holo Suit':5000,'Season Bomber':400,'Season Puffer':700};
 const FRAG_P=[8,10,15,25,35,45,110,95,100,110,130,140,160,165,300,330,350,495,400,900],FRAG_M=[.1,.6,.4,.5,.8,1,1.2,1.5,1.6,2];
 function fitWorth(){let v=0;for(const c of ['watch','kicks','car','phone','shades','chain','fit']){const x=COS[c].items[G.cosSel[c]||0];if(x)v+=PRICE[x[0]]||0}
+/* ===== More items (appended at the end of each category so saved items keep their place) ===== */
+const MORE={
+ fit:[['Supreme Box Logo Hoodie','#c8102e',25,'hoodie',800],['Carhartt Detroit Jacket','#7a5a32',40,'jacket',250],['Burberry Trench Coat','#c8a878',180,'jacket',2400],['Moncler Puffer','#1b1b1f',450,'jacket',1800],['Off-White Arrows Tee','#f4f4f4',15,'tee',450],['Lacoste Polo','#1f6b3a',12,'polo',120],['Brunello Cucinelli Cashmere Knit','#cbb89a',1500,'turtle',4500],['Louis Vuitton Monogram Jacket','#5a3a22',6000,'jacket',9500],['Bape Shark Hoodie','#3a5a3a',90,'hoodie',450],['Versace Silk Shirt','#e2b13c',2200,'linen',1800],['Hermès Leather Jacket','#6b3e22',12000,'jacket',14000],['Chrome Hearts Hoodie','#141414',800,'hoodie',1400]],
+ kicks:[['Nike Air Max 90','#f4f4f4',25,'#d00000',140],['Asics Gel-Kayano 14','#c9cdd3',60,'#9aa5ab',170],['Salomon XT-6','#2a2e33',110,'#9fd0ff',200],['On Cloudmonster','#f4f4f4',35,'#ff8a1f',180],['Nike Air Jordan 4 Black Cat','#111111',700,'#1b1b1b',600],['Off-White Jordan 1','#f4f4f4',2500,'#c8102e',2500],['Balenciaga Triple S','#d8d0c0',900,'#9a8a72',1100],['Louis Vuitton Trainer','#1b1b1b',6000,'#e2b13c',1600],['Nike Mag Back to the Future','#c9cdd3',40000,'#3d8bfd',50000]],
+ car:[['Ford Mustang GT','#1b3a8a',60,'sport',55000],['Audi RS6','#3a3a40',150,'sedan',120000],['Nissan GT-R','#e8e8e8',260,'sport',115000],['Toyota Supra','#ff8a1f',120,'sport',60000],['Mercedes-AMG GT','#c9ccd3',900,'sport',140000],['McLaren 720S','#ff8a1f',3000,'sport',300000],['Aston Martin DB11','#1f4a3a',1400,'sport',210000],['Bentley Continental GT','#2b2b30',2200,'sport',250000],['Koenigsegg Jesko','#f4f4f4',30000,'hyper',3000000],['Pagani Huayra','#2b4a9a',40000,'hyper',3200000]],
+ watch:[['G-Shock DW5600','#1b1b1b',5,'digital',90],['Garmin Fenix','#2a2e33',25,'smart',800],['TAG Heuer Carrera','#1b2a4a',80,'steel',5500],['Breitling Navitimer','#1b1b1b',220,'steel',9000],['IWC Portugieser','#f4f1e8',500,'steel',13000],['Rolex GMT Pepsi','#c8102e',1800,'steel',22000],['Hublot Big Bang','#111111',3500,'rm',25000],['Vacheron Constantin Overseas','#2b4a9a',12000,'steel',30000],['Jacob & Co Astronomia','#e2b13c',90000,'gold',600000]],
+ phone:[['Motorola Razr','#c8102e',20,'fold',1000],['Nothing Phone','#f4f4f4',45,'bar',600],['Samsung Galaxy S24 Ultra','#2a2e33',140,'bar',1300],['iPhone 16 Pro Desert','#c8a878',260,'pro',1200],['Diamond iPhone','#9fe8ff',30000,'pro',100000]],
+ chain:[['Gold Hoops','#e2b13c',30,'stud',400],['Rolex Bracelet Chain','#e2b13c',120,'chain',3500],['Tennis Chain','#e8f4ff',450,'chain',8000],['Chrome Hearts Pendant','#c9cdd3',1500,'pendant',2500],['Pharrell Diamond Pendant','#9fe8ff',20000,'pendant',300000]],
+ shades:[['Ray-Ban Clubmaster','#3a2414',35,'shades',180],['Tom Ford FT0237','#111111',140,'shades',450],['Cartier Panthère','#e2b13c',900,'avi',1800],['Dior Homme Visor','#1b1b1b',4000,'visor',900]]};
+if(relOn('items2'))for(const [c,arr] of Object.entries(MORE))for(const [n,col,o,st,price] of arr){if(COS[c].items.some(x=>x[0]===n))continue;COS[c].items.push([n,col,o,st]);if(price)PRICE[n]=price}
+for(const k of Object.keys(MORE)){const it=COS[k].items,S=it.reduce((a,x)=>a+(x[2]?1/x[2]:0),0);it.forEach(x=>{x.odds=x[2]?nice(COS_DROP*COSACT.length*S*x[2]):0})}
  const f=fragFam(G.eq.scent);if(G.eq.scent>200)v+=FRAG_P[19]*3;else if(f>=0)v+=Math.round(FRAG_P[f]*FRAG_M[(G.eq.scent-1)%10]);return v}
 const usd=v=>'$'+Math.round(v).toLocaleString('en-US');
 function renderWorth(){const el=$('worth');if(!el)return;const v=fitWorth(),h=`<span>Fit worth</span><b>${usd(v)}</b>`;if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}}
@@ -2787,6 +2856,61 @@ renderShowNav=function(){const v=$('v-show');v.dataset.view=showSub;const tot=CO
  const GR=[['me','👤 Me',[['overview','Overview']]],['col','🧳 Collection',[['items',`My stuff · ${tot}`],['book',`Book · ${bk}%`]]],['odds','🎲 Odds',[['odds','Odds']]],['leg','🏛 Legacy',[...(relOn('shrine')?[['shrine','Shrine'+(sl?' · '+SHRINE[sl-1].n:'')]]:[]),['family',`Family · Gen ${(G.rebirths||0)+1}`],['chars',`Bully · ${bullyForm().p||'Original'}`]]]];
  if(showSub==='shrine'&&!relOn('shrine'))showSub='overview';const cur=GR.find(g=>g[2].some(x=>x[0]===showSub))||GR[0];
  $('showNav').innerHTML=`<div class="sn1">${GR.map(g=>`<button data-sub="${g[2].some(x=>x[0]===showSub)?showSub:g[2][0][0]}" class="${g===cur?'sel':''}">${g[1]}</button>`).join('')}</div>${cur[2].length>1?`<div class="sn2">${cur[2].map(([k,n])=>`<button data-sub="${k}" class="${showSub===k?'sel':''}">${esc(n)}</button>`).join('')}</div>`:''}`};
+/* ===== Silly cutscenes: one-off gags when a feature gets ridiculously good ===== */
+const GAG_TH=110;
+const GAGS=[
+ {id:'door',k:['frame','chest','arms','vtaper'],t:'Too wide for doors',cap:'Your shoulders no longer fit through doors.',sub:'Building management has been notified.',
+  h:`<div class="g-door"><i class="g-crack"></i></div><div class="gfig g-walkdoor">FIG</div><div class="g-pop g-bonk1">BONK</div><div class="g-pop g-bonk2">BONK</div><div class="g-pop g-sideways">*turns sideways*</div>`},
+ {id:'plane',k:['jaw','chin'],t:'Boarding denied',cap:'“Sir, that jawline is a weapon.”',sub:'You have been banned from all flights.',
+  h:`<div class="g-arch"><span>SECURITY</span></div><div class="gfig g-walkarch">FIG</div><div class="g-alarm"></div><div class="g-pop g-beep">BEEP BEEP BEEP</div><div class="g-cop">👮<span>Sir, step aside.</span></div><div class="g-stamp">✈️ BOARDING DENIED</div>`},
+ {id:'ceil',k:['height'],t:'Bonk',cap:'You have outgrown ceilings.',sub:'Please mind your head. Always.',
+  h:`<div class="g-ceil"><span class="g-lamp">💡</span></div><div class="gfig g-stand g-tall">FIG</div><div class="g-pop g-bonk3">BONK</div><div class="g-stars">💫</div>`},
+ {id:'mirror',k:['eyes','tilt'],t:'Hunter eyes',cap:'Your stare broke the mirror.',sub:'Seven years bad luck… for the mirror.',
+  h:`<div class="g-mirror"><i class="g-crack2"></i></div><div class="gfig g-stand g-left">FIG</div><div class="g-laser"></div><div class="g-pop g-crash">CRACK</div>`},
+ {id:'voice',k:['voice'],t:'Deep voice',cap:'You said “hey” and every car alarm in the city went off.',sub:'Windows: 0. You: 1.',
+  h:`<div class="gfig g-stand g-left">FIG</div><div class="g-bubble">hey.</div><div class="g-waves"><b></b><b></b><b></b></div><div class="g-cars">🚗🚨 🚙🚨 🚕🚨</div><div class="g-glass">🍷💥</div>`},
+ {id:'rizz',k:['rizz','conf'],t:'Too much rizz',cap:'Your phone couldn’t handle the rizz.',sub:'999+ unread messages.',
+  h:`<div class="gfig g-stand g-left">FIG</div><div class="g-phone">📱<span class="g-badge">999+</span></div><div class="g-hearts">${'💬❤️💌😍💬❤️💌😍💬❤️'.match(/./gu).map((e,i)=>`<i style="--x:${(i%5)*40-80}px;--d:${(i*.12).toFixed(2)}s">${e}</i>`).join('')}</div><div class="g-pop g-boom">💥 BOOM</div>`},
+ {id:'lift',k:['scent'],t:'Fragrance overload',cap:'Your fragrance knocked out the whole lift.',sub:'They’ll wake up smelling incredible.',
+  h:`<div class="g-lift"><span>LIFT</span></div><div class="gfig g-stand g-mid">FIG</div><div class="g-ppl"><i>🧍</i><i>🧍‍♀️</i><i>🧍</i><i>🧍‍♀️</i></div><div class="g-mist"></div>`},
+ {id:'smile',k:['smile','teeth'],t:'Sunlight hazard',cap:'Your smile is now classified as a sunlight hazard.',sub:'Everyone within 3km put on sunglasses.',
+  h:`<div class="gfig g-stand g-mid">FIG</div><div class="g-shine"></div><div class="g-crowd"><i>😐</i><i>😐</i><i>😐</i><i>😐</i></div><div class="g-crowd2"><i>😎</i><i>😎</i><i>😎</i><i>😎</i></div>`}];
+let gagQ=[],gagT=null;
+function playGag(id){const g=GAGS.find(x=>x.id===id);if(!g)return;let d=$('gag');if(!d){d=document.createElement('div');d.id='gag';document.body.appendChild(d)}
+ cutOpen=true;d.className='show g-'+g.id;d.innerHTML=`<div class="g-stage">${g.h.replace('FIG',`<div class="gsvg">${figure('gag',{})}</div>`)}</div><div class="g-cap"><div class="g-k">${esc(g.t)}</div><div class="g-c">${esc(g.cap)}</div><div class="g-s">${esc(g.sub)}</div><div class="g-tap">Tap to continue</div></div>`;
+ clearTimeout(gagT);gagT=setTimeout(closeGag,9000);try{SFX.bell&&SFX.bell()}catch(e){}
+ [[1500,()=>SFX.hit&&SFX.hit()],[2600,()=>SFX.hit&&SFX.hit()],[4200,()=>SFX.boo&&SFX.boo()]].forEach(([t,f])=>setTimeout(()=>{try{if($('gag')&&$('gag').classList.contains('show'))f()}catch(e){}},t))}
+function closeGag(){const d=$('gag');if(!d||!d.classList.contains('show'))return;clearTimeout(gagT);d.className='';d.innerHTML='';cutOpen=false;if(gagQ.length)setTimeout(gagNext,400);else queueAuto()}
+function gagNext(){if(!gagQ.length)return;if(cutOpen||$('relfx')||($('prank')&&$('prank').style.display==='flex'))return setTimeout(gagNext,500);playGag(gagQ.shift())}
+document.addEventListener('click',e=>{if(e.target.closest('#gag'))closeGag()});
+{const _frG=finishRoll;finishRoll=function(){const before={...G.eq};const r=_frG.apply(this,arguments);try{if(relOn('silly')){G.gags=G.gags||{};for(const g of GAGS){if(G.gags[g.id])continue;if(g.k.some(k=>(G.eq[k]||0)>=GAG_TH&&(before[k]||0)<GAG_TH)){G.gags[g.id]=Date.now();gagQ.push(g.id)}}if(gagQ.length){save();setTimeout(gagNext,800)}}}catch(e){}return r}}
+{const _loGg=liveOpsHTML;liveOpsHTML=function(){const h=_loGg.apply(this,arguments);return (NET.on&&NET.admin&&lbOK)?h+`<h3>Silly cutscenes · preview</h3><div class="relbox"><div class="row" style="flex-wrap:wrap">${GAGS.map(g=>`<button data-gagp="${g.id}">${esc(g.t)}</button>`).join('')}</div><p class="odds2" style="margin:6px 0 0">Each one plays once per player, the first time a matching feature reaches rarity class ${GAG_TH}+. Only you see these previews.</p></div>`:h}}
+$('adm').addEventListener('click',e=>{const b=e.target.closest('[data-gagp]');if(!b)return;e.stopPropagation();admClose();setTimeout(()=>playGag(b.dataset.gagp),200)},true);
+/* ===== Christmas event (admin starts it for 1 hour) + one-tap limited drops ===== */
+let XEV=null;const xOn=()=>!!(XEV&&XEV.ends>Date.now());
+function xmasWatch(){firebase.database().ref('live/xmas').on('value',v=>{const old=XEV&&XEV.id;XEV=v.val();xmasUI();
+ if(xOn()&&XEV.id!==old&&G.seenX!==XEV.id){G.seenX=XEV.id;save();const go=()=>{if(cutOpen||$('relfx'))return setTimeout(go,500);cutscene({h:'🎄 CHRISTMAS EVENT 🎄',n:'Santa is in town',s:`For 1 hour, every roll can drop: ${XMAS.map(x=>x[1]).join(', ')}`,c:'#ff3b3b',o:1e6})};go()}})}
+{const t=setInterval(()=>{if(typeof NET!=='undefined'&&NET.on&&NET.uid){clearInterval(t);xmasWatch()}},900)}
+function xmasUI(){let b=$('xbar');const on=xOn();document.body.classList.toggle('xmas',on);
+ if(!on){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='xbar';document.body.appendChild(b);b.innerHTML=`<div class="snow">${[...Array(40)].map(()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;animation-duration:${(6+Math.random()*8).toFixed(1)}s;animation-delay:-${(Math.random()*10).toFixed(1)}s;font-size:${(8+Math.random()*10).toFixed(0)}px">❄</i>`).join('')}</div><div class="xban" id="xban"></div>`}
+ const sec=Math.max(0,Math.floor((XEV.ends-Date.now())/1000)),own=XMAS.filter(([c,n])=>G.cos[c].includes(limIdx(c,n))).length;
+ $('xban').innerHTML=`🎄 <b>Christmas event</b> · ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} left · ${own}/${XMAS.length} Christmas items`}
+setInterval(()=>{if(XEV)xmasUI()},1000);
+{const _frX=finishRoll;finishRoll=function(L){const r=_frX.apply(this,arguments);try{if(xOn()){const mult=Math.min(3,Math.max(1,(L||1)/10));for(const [c,n,col,st,o] of XMAS){const i=limIdx(c,n);if(i<0||G.cos[c].includes(i))continue;if(Math.random()<mult/o){G.cos[c].push(i);tl(`🎄 Got ${n} from the Christmas event`,col);save();render();
+ const go=()=>{if(cutOpen)return setTimeout(go,400);cutscene({h:'🎄 CHRISTMAS DROP 🎄',n,s:`${COS[c].n} · 1 in ${fmt(o)} · only during the Christmas event`,c:col==='#c8102e'||col==='#b3122e'?'#ff3b3b':col,o:o>=1200?1e5:1e3})};go();break}}}}catch(e){}return r}}
+function xmasAdminHTML(){const on=xOn(),lim=limActive&&limActive(),sec=lim?Math.max(0,Math.floor((lim.ends-Date.now())/1000)):0;
+ return `<h3>🎄 Christmas event</h3><div class="relbox">${on?`<p style="margin:0 0 8px;color:#19d38a">Running · ${Math.ceil((XEV.ends-Date.now())/60e3)} min left</p><button id="xEnd">End it now</button>`:`<button class="go2" id="xGo">Start Christmas event · 1 hour</button>`}
+ <p class="odds2" style="margin:6px 0 0">Snow falls for everyone, and every roll can drop: ${XMAS.map(([c,n,,,o])=>`<b>${esc(n)}</b> (1 in ${fmt(o)})`).join(', ')}.</p></div>
+ <h3>Limited drops · 1 hour</h3><div class="relbox">${lim?`<p style="margin:0 0 8px;color:#19d38a">Live now: <b>${esc(lim.name)}</b> · ${Math.floor(sec/60)} min left <button id="ldEnd" style="margin-left:6px">End</button></p>`:''}
+ <div class="row" style="margin-bottom:6px"><span class="odds2">Odds per roll: 1 in</span><select id="ldO"><option>100</option><option selected>500</option><option>2000</option><option>10000</option></select></div>
+ <div class="ldgrid">${LIMITED.map(([c,n,col],k)=>`<button data-ldrop="${k}" style="--lc:${col}"><b>${esc(n)}</b><small>${esc(COS[c].n)}</small></button>`).join('')}</div>
+ <p class="odds2" style="margin:6px 0 0">Tap an item to make it rollable by everyone for 1 hour. Only one limited drop runs at a time.</p></div>`}
+{const _loX=liveOpsHTML;liveOpsHTML=function(){const h=_loX.apply(this,arguments);return (NET.on&&NET.admin&&lbOK)?xmasAdminHTML()+h:h}}
+$('adm').addEventListener('click',e=>{const b=e.target.closest('#xGo,#xEnd,[data-ldrop],#ldEnd');if(!b)return;e.stopPropagation();const db=firebase.database();
+ if(b.id==='xGo'){if(!confirm('Start the Christmas event for everyone for 1 hour?'))return;db.ref('live/xmas').set({ends:Date.now()+60*60e3,id:'x'+Date.now()}).then(()=>{toast('Christmas event','Started for 1 hour 🎄','#ff3b3b');admPanel()})}
+ else if(b.id==='xEnd'){db.ref('live/xmas').remove().then(()=>{toast('Christmas event','Ended','#ff3b3b');admPanel()})}
+ else if(b.id==='ldEnd'){db.ref('live/limited').remove().then(()=>{toast('Limited drop','Ended','#ffd84d');admPanel()})}
+ else{const [c,n]=LIMITED[+b.dataset.ldrop],o=+$('ldO').value;if(!confirm(`Drop "${n}" for everyone for 1 hour at 1 in ${o}?`))return;db.ref('live/limited').set({cat:c,name:n,odds:o,ends:Date.now()+60*60e3,id:'l'+Date.now()}).then(()=>{toast('Limited drop',`${n} is rollable for 1 hour`,'#ffd84d');admPanel()})}},true);
 /* leaderboard: Firebase on for the leaderboard only */
 netInit();
 G.arch='normie';G.ang='front';G.sig=null;G.inj=null;['pose','light','mark','celeb'].forEach(k=>G.cosSel[k]=0);
