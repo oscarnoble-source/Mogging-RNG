@@ -621,6 +621,14 @@ button:hover:not(:disabled){background:#1f1c17;border-color:rgba(212,175,106,.5)
 #adm .box{background:#100f0d!important;border-color:rgba(212,175,106,.4)!important;border-radius:14px!important}#adm input,#adm select{background:#070707!important;border-color:var(--line)!important;color:var(--ink)!important}
 #toast{background:#0f0d09!important;border-color:rgba(212,175,106,.55)!important;color:var(--ink)!important}
 #toast b,#toast strong{color:var(--gold)!important}
+#facebox{position:fixed;inset:0;background:rgba(4,4,4,.82);display:none;align-items:center;justify-content:center;z-index:31;padding:16px}#facebox.show{display:flex}
+#facebox .fbcard{position:relative;background:#0d0c0a;border:1px solid #6b5628;border-radius:16px;padding:18px;width:min(360px,100%);max-height:92vh;overflow:auto;text-align:center}
+#facebox h3{margin:0 0 4px;font-family:'Playfair Display',serif;color:#e8c46f}
+#facebox .fbx{position:absolute;top:10px;right:12px;background:none;border:0;color:#bbb;font-size:18px;cursor:pointer}
+#facebox .fbpic svg{width:100%;max-width:240px;height:auto;margin:10px auto 6px;display:block}
+#facebox .fbrow{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;text-align:left;padding:5px 0;border-top:1px solid #222;font-size:13px}
+#facebox .fbrow small{opacity:.6}
+.lbrow[data-u]{cursor:pointer}.lbrow[data-u]:hover{border-color:#e8c46f}
 </style>
 </head>
 <body>
@@ -668,7 +676,7 @@ button:hover:not(:disabled){background:#1f1c17;border-color:rgba(212,175,106,.5)
   <section class="card"><h2>Rarity index</h2><p class="note" style="margin:0 0 8px">All 200 rarity classes. Every feature has its own name for each class (a Gigachad-class jaw is a "Gigachad Jawline", a Diamond-class nose is a "Diamond Nose", and lower classes get names like Chiselled, Hunter or Coat-Hanger). A coloured cell means you have pulled that class on something; the number is how many times.</p><div class="scroll" id="rindex"></div></section>
   <section class="card" style="margin-top:14px"><h2>Features</h2><div class="scroll" id="cindex"></div></section>
  </div>
- <p class="note">Progress saves in this browser. Press Space or R to roll. <span style="opacity:.6">· Version: 2 Dec, device-ID admin</span></p>
+ <p class="note">Progress saves in this browser. Press Space or R to roll. <span style="opacity:.6">· Version: 2 Dec, leaderboard faces</span></p>
 </div>
 <aside class="drawer" id="drawer" aria-label="Customise"><div class="dhead"><h2>Customise</h2><button id="dclose">Done</button></div><nav class="ctabs" id="ctabs"></nav><div class="cust" id="cust"></div></aside>
 <div id="toast" aria-live="polite"></div>
@@ -1872,7 +1880,7 @@ function renderBoard(){if(!$('lb'))return;
  if(lbSort==='online')rows=rows.filter(([u,p])=>p.online);
  rows.sort((a,b)=>lbSort==='comp'?((+b[1].comp||0)-(+a[1].comp||0)):lbSort==='rebirths'?((+b[1].rebirths||0)-(+a[1].rebirths||0))||((+b[1].score||0)-(+a[1].score||0)):((+b[1].score||0)-(+a[1].score||0)));
  rows=rows.slice(0,50);
- $('lb').innerHTML=rows.map(([u,p],i)=>`<div class="lbrow ${u===NET.uid?'me':''}"><span class="pos">${i+1}</span><span class="nm"><span class="dot ${p.online?'live':''}"></span>${esc(p.name)}${u===NET.uid?' <span class="odds2">(you)</span>':''}<br><span class="odds2">${esc(p.rank||'')}${p.record?' · '+esc(p.record):''}</span></span><span class="odds2">${+p.rebirths?'✦ '+(+p.rebirths):''}</span><span class="sc">${lbSort==='comp'?fmtK(+p.comp||0)+'<small class="odds2"> compliments</small>':(+p.score||0).toFixed(2)}</span></div>`).join('')||'<div class="offline">Nobody on the board yet.</div>';
+ $('lb').innerHTML=rows.map(([u,p],i)=>`<div class="lbrow ${u===NET.uid?'me':''}" data-u="${esc(u)}" title="Tap to see their face"><span class="pos">${i+1}</span><span class="nm"><span class="dot ${p.online?'live':''}"></span>${esc(p.name)}${u===NET.uid?' <span class="odds2">(you)</span>':''}<br><span class="odds2">${esc(p.rank||'')}${p.record?' · '+esc(p.record):''}</span></span><span class="odds2">${+p.rebirths?'✦ '+(+p.rebirths):''}</span><span class="sc">${lbSort==='comp'?fmtK(+p.comp||0)+'<small class="odds2"> compliments</small>':(+p.score||0).toFixed(2)}</span></div>`).join('')||'<div class="offline">Nobody on the board yet.</div>';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lbs]');if(b){lbSort=b.dataset.lbs;renderBoard()}});
 $('bcOk').addEventListener('click',()=>$('bcast').classList.remove('show'));
@@ -2460,6 +2468,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('#saveBtn,#sbClos
  else if(b.id==='sbLoad'){const msg=$('sbMsg2');try{const o=readSaveCode($('sbIn').value);if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Tap again to replace your progress';msg.textContent=`Save found: ${o.look&&o.look.name?o.look.name:'Player'}, ${o.rolls||0} rolls, ${o.rebirths||0} rebirths.`;return}
   localStorage.setItem('mogrng1',JSON.stringify(o));save=()=>{};msg.textContent='Loaded. Restarting…';setTimeout(()=>location.reload(),400)}catch(x){msg.textContent=x.message;msg.style.color='#e0806e';delete b.dataset.sure;b.textContent='Load save'}}});
 
+/* leaderboard: click a name to see their face */
+{const _pf=profile;profile=function(){const p=_pf(),L=G.look||{};p.face={eq:{...G.eq},cos:{...G.cosSel},look:{skin:L.skin|0,hair:L.hair|0,hcol:L.hcol|0,iris:L.iris|0,beard:L.beard|0}};return p}}
+function openFace(u){const all={...(NET.board||{}),...NET.players},p=all[u];if(!p)return;
+ let m=$('facebox');if(!m){m=document.createElement('div');m.id='facebox';document.body.appendChild(m)}
+ const me=u===NET.uid,f=me?{eq:G.eq,cos:G.cosSel,look:G.look}:p.face;
+ let pic,top='';
+ if(f&&f.eq){pic=me?figure('lbf',{noAura:false}):figure('lbf',{opp:true,eq:f.eq,look:{...G.look,...f.look,name:p.name},cos:f.cos||{}});
+  const best=ITEMS.map(it=>[it,+f.eq[it.k]||0]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  top=best.map(([it,ti])=>{const T=TIERS[Math.min(ti,TIERS.length-1)];return `<div class="fbrow"><span>${esc(it.n)}</span><b style="color:${T.c}">${esc(TN(it.k,ti))}</b><small>1 in ${short(T.o)}</small></div>`}).join('')}
+ else pic=`<div class="offline" style="padding:40px 10px">This player hasn't shared their face yet. It shows up after they roll on the newest version.</div>`;
+ m.innerHTML=`<div class="fbcard"><button class="fbx" id="fbClose">✕</button><h3>${esc(p.name)}${me?' <span class="odds2">(you)</span>':''}</h3><div class="odds2">${esc(p.rank||'')} · Mog score <b>${(+p.score||0).toFixed(2)}</b>${+p.rolls?' · '+fmtK(+p.rolls)+' rolls':''}</div><div class="fbpic">${pic}</div>${top?`<div class="fbtop"><div class="odds2" style="margin-bottom:4px">Best features</div>${top}</div>`:''}</div>`;
+ m.classList.add('show')}
+document.addEventListener('click',e=>{if(e.target.id==='facebox'||e.target.closest('#fbClose')){$('facebox').classList.remove('show');return}
+ const r=e.target.closest('.lbrow[data-u]');if(r)openFace(r.dataset.u)});
 /* leaderboard: Firebase on for the leaderboard only */
 netInit();
 G.arch='normie';G.ang='front';G.sig=null;G.inj=null;['pose','light','mark','celeb'].forEach(k=>G.cosSel[k]=0);
