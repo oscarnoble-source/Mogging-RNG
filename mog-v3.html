@@ -661,6 +661,7 @@ button:hover:not(:disabled){background:#1f1c17;border-color:rgba(212,175,106,.5)
 #prank #pkIn{width:100%;margin:10px 0;text-align:center;text-transform:uppercase;letter-spacing:.15em;font-size:18px;padding:10px;border-radius:10px;border:1px solid #6b5628;background:#050505;color:#f5c542}
 @keyframes pkshake{25%{transform:translate(3px,-2px)}50%{transform:translate(-3px,2px)}75%{transform:translate(2px,3px)}}@keyframes pkspin{from{transform:rotate(-540deg) scale(.2)}}
 body.pkflip .wrap{transform:rotate(180deg);transition:transform .8s}body.pkcomic,body.pkcomic *{font-family:'Comic Sans MS','Comic Sans',cursive!important}
+#prank.gift{background:radial-gradient(circle,#2c2410,#050505 65%)}#adm textarea,#adm select{background:#050505;color:#eee;border:1px solid #3a3226;border-radius:8px;padding:8px}
 </style>
 </head>
 <body>
@@ -709,7 +710,7 @@ body.pkflip .wrap{transform:rotate(180deg);transition:transform .8s}body.pkcomic
   <section class="card"><h2>Rarity index</h2><p class="note" style="margin:0 0 8px">All 200 rarity classes. Every feature has its own name for each class (a Gigachad-class jaw is a "Gigachad Jawline", a Diamond-class nose is a "Diamond Nose", and lower classes get names like Chiselled, Hunter or Coat-Hanger). A coloured cell means you have pulled that class on something; the number is how many times.</p><div class="scroll" id="rindex"></div></section>
   <section class="card" style="margin-top:14px"><h2>Features</h2><div class="scroll" id="cindex"></div></section>
  </div>
- <p class="note">Progress saves in this browser. Press Space or R to roll. <span style="opacity:.6">· Version: 2 Dec, prank codes</span></p>
+ <p class="note">Progress saves in this browser. Press Space or R to roll. <span style="opacity:.6">· Version: 2 Dec, item gifts</span></p>
 </div>
 <aside class="drawer" id="drawer" aria-label="Customise"><div class="dhead"><h2>Customise</h2><button id="dclose">Done</button></div><nav class="ctabs" id="ctabs"></nav><div class="cust" id="cust"></div></aside>
 <div id="toast" aria-live="polite"></div>
@@ -909,7 +910,7 @@ const eff=(div,rank)=>div*11+(rank<=100?rank/10:10+(rank-100));const gi=()=>eff(
 let luckMult=()=>(1+G.luck*.25)*(G.hype>0?3:1)*Math.pow(1.5,G.rebirths||0);
 const rbNeed=()=>10000*Math.pow(3,G.rebirths||0),bullyBeat=()=>G.rival.res.includes('W'),canRebirth=()=>G.cash>=rbNeed()&&bullyBeat();
 const isBonus=()=>(G.rolls+1)%10===0;
-const cdMs=()=>Math.max(G.fast?80:120,Math.round(1000*Math.pow(.86,G.speed)*Math.pow(.88,G.rebirths||0)*(G.fast?.35:1)));
+const cdMs=()=>Math.max(G.fast?80:120,Math.round(1000*Math.pow(.86,G.speed)*Math.pow(.88,G.rebirths||0)*(G.fast?.35:1)*(Date.now()<(G.spd2||0)?.5:1)));
 const genTier=r=>Math.min(NT-1,r*14),rbLuck=r=>Math.pow(1.5,r),rbFaster=r=>Math.round((1-Math.pow(.88,r))*100);
 const keepDefault=()=>ITEMS.reduce((a,it)=>G.eq[it.k]>G.eq[a]?it.k:a,ITEMS[0].k),keepK=()=>G.keepK&&IT[G.keepK]?G.keepK:keepDefault();
 const cost={luck:()=>150*Math.pow(1.55,G.luck),speed:()=>120*Math.pow(1.5,G.speed),auto:()=>300,hype:()=>400*Math.pow(1.12,gi()),spa:()=>150*Math.pow(1.12,gi())};
@@ -1732,18 +1733,11 @@ function pinKey(k){if(!$('pinDots'))return;$('admErr').textContent='';if(k==='c'
 function admPanel(){
  const fo=ITEMS.map(it=>`<option value="${it.k}">${it.n}</option>`).join(''),ven=VENUES.map((v,i)=>`<option value="${i}" ${G.div===i?'selected':''}>${v}</option>`).join('');
  $('admBox').innerHTML=`<div class="row" style="justify-content:space-between"><h2>Admin panel</h2><div class="row"><button id="admLock">Lock</button><button class="go2" id="admClose">Close</button></div></div>
- <h3>Aura</h3><div class="row"><button data-aura="1000">+1K</button><button data-aura="100000">+100K</button><button data-aura="10000000">+10M</button><input type="number" id="aAmt" placeholder="Set exact amount" style="flex:1"><button id="aSet">Set</button></div><p class="odds2" style="margin:0">Current: ${fmtK(G.cash)} aura</p>
- <h3>Luck and shop</h3><div class="row"><span>Luck level</span><input type="number" id="lLvl" value="${G.luck}" min="0" style="width:100px"><button id="lSet">Set</button><button id="autoGive">${G.auto?'Auto roll owned':'Give auto roll'}</button><button id="hype100">+100 glow-up arc rolls</button></div>
- <h3>All features</h3><div class="row"><input type="range" id="allT" min="0" max="${NT}" value="0"><span class="tn" id="allTn">${tierLbl(0)}</span><button class="go2" id="allSet">Apply to all</button></div>
- <h3>One feature</h3><div class="row"><select id="oneF">${fo}</select><input type="range" id="oneT" min="0" max="${NT}" value="${G.eq.jaw}"><span class="tn" id="oneTn">${tierLbl(G.eq.jaw)}</span><button class="go2" id="oneSet">Apply</button></div>
- <h3>Unlocks</h3><div class="row"><button id="unlockAll">Unlock every look, archetype, angle and move</button><button id="bully">Mark bully as mogged</button></div>
- <h3>Progress</h3><div class="row"><span>Venue</span><select id="venSel">${ven}</select><span>Rank</span><input type="number" id="rankIn" value="${G.rank}" min="0" max="200" style="width:90px"><button id="venSet">Set</button></div>
- <div class="row"><span>Rebirths</span><input type="number" id="rbIn" value="${G.rebirths||0}" min="0" style="width:90px"><button id="rbSet">Set</button><span>Followers</span><input type="number" id="fanIn" value="${G.fans}" min="0" style="width:120px"><button id="fanSet">Set</button></div>
  <h3>Cutscenes</h3><div class="row"><button data-acs="story">Intro</button><button data-acs="pull">Rare pull</button><button data-acs="rank">Rank up</button><button data-acs="intro">Face-off</button><button data-acs="win">Win</button><button data-acs="heaven">Heaven</button></div>
  <h3>Save</h3><div class="row"><button id="replayFirst">Show intro and tutorial on next load</button><button id="wipe" class="warnb">Wipe save</button></div>`;
  const sync=(r,l)=>{$(l).textContent=tierLbl(+$(r).value)};
- $('allT').oninput=()=>sync('allT','allTn');$('oneT').oninput=()=>sync('oneT','oneTn');
- $('oneF').onchange=()=>{$('oneT').value=G.eq[$('oneF').value];sync('oneT','oneTn')};
+ if($('allT')){$('allT').oninput=()=>sync('allT','allTn');$('oneT').oninput=()=>sync('oneT','oneTn');}
+ if($('allT')){$('oneF').onchange=()=>{$('oneT').value=G.eq[$('oneF').value];sync('oneT','oneTn')};}
 }
 function admOpen(){$('adm').classList.add('show');admOK?admPanel():admLogin()}
 function admClose(){$('adm').classList.remove('show')}
@@ -2625,6 +2619,47 @@ function redeem(){const c=($('pkIn').value||'').toUpperCase().replace(/[^A-Z0-9]
 document.addEventListener('click',e=>{if(e.target.closest('#codesBtn'))openCodes();else if(e.target.closest('#pkGo'))redeem();else if(e.target.closest('#pkClose')){$('prank').style.display='none'}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pkIn'){e.preventDefault();redeem()}if(e.target.id==='pkIn')e.stopPropagation()},true);
 {const _loP=liveOpsHTML;liveOpsHTML=function(){const h=_loP.apply(this,arguments);return (NET.on&&NET.admin&&lbOK)?h+`<h3>Prank codes</h3><div class="relbox">${Object.entries(PRANKS).map(([k,v])=>`<div style="margin:4px 0"><b style="color:#f5c542;letter-spacing:.05em">${k}</b> <span class="odds2">· ${esc(v.d)}</span></div>`).join('')}<p class="odds2" style="margin:6px 0 0">Give someone a code and tell them to type it into <b>Codes</b> at the top of the game. Nothing is really changed or deleted.</p></div>`:h}}
+/* Admin-only codes, message everyone, and gifts to chosen players */
+const ADMIN_CODES={
+ GODLUCK:{d:'100x luck for 2 minutes',f:()=>{G.godLuck=Date.now()+2*60e3;return '100x luck for 2 minutes'}},
+ LUCK10X:{d:'10x luck for 5 minutes',f:()=>{G.l10=Date.now()+5*60e3;return '10x luck for 5 minutes'}},
+ LUCK2X:{d:'2x luck for 15 minutes',f:()=>{G.l2=Date.now()+15*60e3;return '2x luck for 15 minutes'}},
+ SPEEDY:{d:'Rolls 2x faster for 10 minutes (no luck lost)',f:()=>{G.spd2=Date.now()+10*60e3;return 'Rolls 2x faster for 10 minutes'}}};
+{const _rd=redeem;redeem=function(){const c=($('pkIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(ADMIN_CODES[c]&&NET.on&&NET.admin){const m=ADMIN_CODES[c].f();save();render();$('prank').style.display='none';toast('Admin code',m,'#f5c542');return}return _rd()}}
+{const _lmG=luckMult;luckMult=function(){return _lmG.apply(this,arguments)*(Date.now()<(G.godLuck||0)?100:1)*(Date.now()<(G.giftLuck||0)?10:1)*(Date.now()<(G.l10||0)?10:1)*(Date.now()<(G.l2||0)?2:1)}}
+{const _ptD=pickTier;pickTier=function(L){if(G.divNext>0){G.divNext--;const r=Math.random();return r<.1?203:r<.35?202:201}return _ptD(L)}}
+const GIFTS={pirate:['Pirate Tokens','☠️'],aura:['Aura','✨'],luck:['10x luck for 10 min','🍀'],divine:['Divine next roll','✦']};
+function giftHTML(){const all={...(NET.board||{}),...NET.players};if(NET.uid&&!all[NET.uid])all[NET.uid]={name:G.look.name||'You'};const ps=Object.entries(all).filter(([u,p])=>p&&p.name).sort((a,b)=>String(a[1].name).localeCompare(String(b[1].name)));
+ return `<h3>Message everyone</h3><div class="relbox"><textarea id="msgIn" maxlength="200" rows="2" placeholder="Type a message for every player…" style="width:100%"></textarea><div class="row" style="margin-top:6px"><button class="go2" id="msgGo">Send to everyone</button></div><p class="odds2" id="msgOk" style="margin:4px 0 0">Shows as a pop-up on everyone's screen, even people who open the game in the next 15 minutes.</p></div>
+ <h3>Give a player something</h3><div class="relbox"><div class="row"><select id="giftU" style="flex:1">${ps.map(([u,p])=>`<option value="${esc(u)}">${esc(p.name)}${u===NET.uid?' (you)':''}</option>`).join('')}</select></div>
+ <div class="row" style="margin-top:6px"><select id="giftT">${Object.entries(GIFTS).map(([k,[n,e]])=>`<option value="${k}">${e} ${n}</option>`).join('')}</select><input type="number" id="giftN" value="1" min="1" style="width:110px" title="How many (aura amount, tokens or rolls)"></div>
+ <div class="row" style="margin-top:6px"><input id="giftM" maxlength="80" placeholder="Note with the gift (optional)" style="flex:1"><button class="go2" id="giftGo">Send gift</button></div><p class="odds2" id="giftOk" style="margin:4px 0 0">They get it the next time they have the game open.</p></div>
+ <h3>Give a player an item</h3><div class="relbox"><div class="row"><select id="itU" style="flex:1">${ps.map(([u,p])=>`<option value="${esc(u)}">${esc(p.name)}${u===NET.uid?' (you)':''}</option>`).join('')}</select></div>
+ <div class="row" style="margin-top:6px"><select id="itC">${itemCats().map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')}</select><select id="itI" style="flex:1">${itemOpts(itemCats()[0][0])}</select></div>
+ <div class="row" style="margin-top:6px"><input id="itM" maxlength="80" placeholder="Note with the item (optional)" style="flex:1"><button class="go2" id="itGo">Give item</button></div><p class="odds2" style="margin:4px 0 0">It goes straight into their collection, even items they could never roll.</p></div>
+ <h3>Admin codes</h3><div class="relbox">${Object.entries(ADMIN_CODES).map(([k,v])=>`<div style="margin:4px 0"><b style="color:#f5c542;letter-spacing:.05em">${k}</b> <span class="odds2">· ${esc(v.d)}</span></div>`).join('')}<p class="odds2" style="margin:6px 0 0">Type these into <b>Codes</b>. They only work on your admin device. For anyone else they say the code doesn't exist.</p></div>`}
+{const _loG=liveOpsHTML;liveOpsHTML=function(){const h=_loG.apply(this,arguments);return (NET.on&&NET.admin&&lbOK)?giftHTML()+h:h}}
+$('adm').addEventListener('click',e=>{const b=e.target.closest('#msgGo,#giftGo');if(!b)return;e.stopPropagation();const db=firebase.database(),TS=firebase.database.ServerValue.TIMESTAMP;
+ if(b.id==='msgGo'){const t=($('msgIn').value||'').trim().slice(0,200);if(!t)return;db.ref('live/broadcast').set({text:t,ts:TS,id:'b'+Date.now()}).then(()=>{$('msgIn').value='';$('msgOk').textContent='Sent ✓ Everyone online sees it now.';toast('Admin','Message sent to everyone','#f5c542')}).catch(x=>$('msgOk').textContent='Could not send: '+x.message)}
+ else{const u=$('giftU').value,t=$('giftT').value,n=Math.max(1,Math.min(1e12,Math.floor(+$('giftN').value||1)));if(!u)return;const nm=$('giftU').selectedOptions[0].textContent;
+  db.ref('mod/'+u+'/gifts').push({t,n,m:($('giftM').value||'').slice(0,80),ts:TS}).then(()=>{$('giftOk').textContent=`Sent ${GIFTS[t][1]} ${t==='luck'||t==='divine'?'':n.toLocaleString()+' '}${GIFTS[t][0]} to ${nm} ✓`;$('giftM').value='';toast('Gift sent',`${GIFTS[t][0]} → ${nm}`,'#f5c542')}).catch(x=>$('giftOk').textContent='Could not send: '+x.message)}},true);
+function itemCats(){return [['_frag','Fragrances'],...COSK.filter(k=>COS[k].items.length>1).map(k=>[k,COS[k].n])]}
+function itemOpts(k){if(k==='_frag')return FRAG.map((f,i)=>`<option value="${i}">${esc(f[0])}</option>`).join('');return COS[k].items.map((x,i)=>`<option value="${i}">${esc(x[0])}</option>`).join('')}
+document.addEventListener('change',e=>{if(e.target.id==='itC'){$('itI').innerHTML=itemOpts(e.target.value)}},true);
+$('adm').addEventListener('click',e=>{const b=e.target.closest('#itGo');if(!b)return;e.stopPropagation();const u=$('itU').value,k=$('itC').value,i=+$('itI').value,nm=$('itU').selectedOptions[0].textContent,iname=$('itI').selectedOptions[0].textContent;if(!u)return;
+ firebase.database().ref('mod/'+u+'/gifts').push({t:k==='_frag'?'frag':'item',k,i,name:iname,m:($('itM').value||'').slice(0,80),ts:firebase.database.ServerValue.TIMESTAMP}).then(()=>toast('Item sent',`${iname} → ${nm}`,'#f5c542')).catch(x=>toast('Could not send',x.message,'#ff5a5a'))},true);
+function giftWatch(){firebase.database().ref('mod/'+NET.uid+'/gifts').on('value',v=>{const all=v.val()||{};G.gotGifts=G.gotGifts||{};const fresh=Object.entries(all).filter(([id])=>!G.gotGifts[id]);if(!fresh.length)return;
+ const lines=[];for(const [id,g] of fresh){G.gotGifts[id]=1;const n=+g.n||1;
+  if(g.t==='pirate'){G.pirate=(G.pirate||0)+n;lines.push(`☠️ ${n} Pirate Token${n>1?'s':''}`)}
+  else if(g.t==='aura'){G.cash=(G.cash||0)+n;lines.push(`✨ ${fmtK(n)} aura`)}
+  else if(g.t==='luck'){G.giftLuck=Math.max(Date.now(),G.giftLuck||0)+10*60e3*n;lines.push(`🍀 10x luck for ${10*n} minutes`)}
+  else if(g.t==='divine'){G.divNext=(G.divNext||0)+n;lines.push(`✦ ${n>1?n+' divine rolls':'Your next roll is divine'}`)}
+  else if(g.t==='item'&&COS[g.k]){let i=COS[g.k].items.findIndex(x=>x[0]===g.name);if(i<0)i=+g.i;if(COS[g.k].items[i]){G.cos[g.k]=G.cos[g.k]||[];if(!G.cos[g.k].includes(i))G.cos[g.k].push(i);lines.push(`🎁 ${esc(COS[g.k].items[i][0])}`)}}
+  else if(g.t==='frag'){const f=Math.max(0,Math.min(19,+g.i||0)),ti=f*10+10;if((G.eq.scent||0)<ti){G.eq.scent=ti}G.col['scent|'+ti]=(G.col['scent|'+ti]||0)+1;lines.push(`🧴 ${esc(TN('scent',ti))}`)}
+  if(g.m)lines.push(`“${esc(g.m)}”`)}
+ save();render();const go=()=>{if(cutOpen)return setTimeout(go,500);const pv=$('prank');if(pv&&pv.style.display==='flex'&&pv.className==='gift'){pv.querySelector('.pkt').innerHTML+='<br>'+lines.filter(l=>!l.startsWith('“')).join('<br>');const ex=lines.filter(l=>l.startsWith('“'));if(ex.length)pv.querySelector('.pks').innerHTML+=(pv.querySelector('.pks').innerHTML?'<br>':'')+ex.join('<br>');return}pkOverlay(`<div class="pkin"><div class="pkk">🎁 GIFT FROM THE ADMIN 🎁</div><div class="pkt" style="font-size:clamp(26px,5vw,44px)">${lines.filter(l=>!l.startsWith('“')).join('<br>')}</div><div class="pks">${lines.filter(l=>l.startsWith('“')).join('<br>')}</div><button class="go2" id="pkClose">Nice!</button></div>`,'gift');try{SFX.big&&SFX.big()}catch(e){}};go()})}
+{const t=setInterval(()=>{if(typeof NET!=='undefined'&&NET.on&&NET.uid){clearInterval(t);giftWatch()}},900)}
 /* leaderboard: Firebase on for the leaderboard only */
 netInit();
 G.arch='normie';G.ang='front';G.sig=null;G.inj=null;['pose','light','mark','celeb'].forEach(k=>G.cosSel[k]=0);
