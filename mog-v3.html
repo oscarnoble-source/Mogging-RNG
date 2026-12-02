@@ -629,11 +629,43 @@ button:hover:not(:disabled){background:#1f1c17;border-color:rgba(212,175,106,.5)
 #facebox .fbrow{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;text-align:left;padding:5px 0;border-top:1px solid #222;font-size:13px}
 #facebox .fbrow small{opacity:.6}
 .lbrow[data-u]{cursor:pointer}.lbrow[data-u]:hover{border-color:#e8c46f}
+#wfBox{margin:4px 0 14px}#wfBox .wfh{font-family:'Playfair Display',serif;color:#e8c46f;font-size:17px;margin-bottom:8px}
+#wfBox .wfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#wfBox .wfc{border:1px solid #2a2620;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:12px;opacity:.55}
+#wfBox .wfc b{font-size:14px;color:#ddd}#wfBox .wfc small{opacity:.6}
+#wfBox .wfc.got{opacity:1;border-color:#6b5628;cursor:pointer}#wfBox .wfc.got b{color:#f5c542}
+#wfBox .wfc.mine{background:rgba(245,197,66,.08);border-color:#f5c542}
+#v-show[data-view=book] .sub-book{display:block}
+.bkhd{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;margin-bottom:8px}.bkhd b{font-size:22px;color:#e8c46f}.bkbonus{text-align:right}.bkbonus b{font-size:15px}
+.bkbar{height:8px;border-radius:6px;background:#1c1a16;overflow:hidden;margin-bottom:8px}.bkbar div{height:100%;background:linear-gradient(90deg,#b8923f,#f5c542)}
+.bkrow{display:grid;grid-template-columns:120px 1fr 64px;gap:8px;align-items:center;padding:4px 0;border-top:1px solid #1d1b17;font-size:13px}
+.bkc{display:grid;grid-template-columns:repeat(23,1fr);gap:2px}.bkc i{display:block;height:14px;border-radius:3px;border:1px solid #2a2620}
+.bkp{text-align:right;opacity:.7;font-size:12px}
+#pchest{border-color:#f5c542;color:#f5c542;animation:pcg 1.6s ease-in-out infinite}@keyframes pcg{50%{box-shadow:0 0 14px rgba(245,197,66,.55)}}
+@media(max-width:600px){.bkrow{grid-template-columns:80px 1fr 48px}.bkc i{height:11px}}
+#relfx{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#2c2410,#050505 62%);animation:rfin .5s ease}
+#relfx .rfin{text-align:center;padding:20px}#relfx .rfk{letter-spacing:.4em;color:#e8c46f;font-size:14px;animation:rfp 1.4s ease-in-out infinite}
+#relfx .rft{font-family:'Playfair Display',serif;font-size:clamp(30px,6vw,58px);color:#f5c542;margin:10px 0 16px;animation:rfz .8s cubic-bezier(.2,1.6,.4,1)}
+#relfx .rfl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}#relfx .rfl span{border:1px solid #6b5628;border-radius:20px;padding:6px 14px;color:#eee;animation:rfz .8s ease both}
+#relfx .rfl span:nth-child(2){animation-delay:.25s}#relfx .rfl span:nth-child(3){animation-delay:.5s}#relfx .rfc{opacity:.7}
+@keyframes rfin{from{opacity:0}}@keyframes rfz{from{transform:scale(.3);opacity:0}}@keyframes rfp{50%{opacity:.4}}
+.relbox{border:1px solid #6b5628;border-radius:10px;padding:10px;margin-bottom:12px}
+#prank{position:fixed;inset:0;z-index:98;display:none;align-items:center;justify-content:center;background:rgba(4,4,4,.85);padding:16px}
+#prank .pkin{text-align:center;animation:rfz .6s cubic-bezier(.2,1.5,.4,1)}
+#prank .pkk{letter-spacing:.35em;color:#e8c46f;font-size:13px}#prank .pkt{font-family:'Playfair Display',serif;font-size:clamp(34px,7vw,64px);color:#f5c542;margin:10px 0}
+#prank .pks{opacity:.8;margin-bottom:14px}#prank.divine{background:radial-gradient(circle,#3a1d5c,#050505 65%)}#prank.divine .pkt{animation:pkshake .25s infinite}
+#prank.ban,#prank.wipe{background:#120606}#prank .pkbar{width:min(420px,80vw);height:12px;border-radius:8px;background:#2a1010;overflow:hidden;margin:16px auto 8px}#prank .pkbar div{height:100%;width:0;background:#ff4a4a;transition:width .18s}
+#prank.got{background:radial-gradient(circle,#3a1030,#050505 65%)}#prank .pkclown{font-size:90px;animation:pkspin 1.2s ease}
+#prank .pkbox{position:relative;background:#0d0c0a;border:1px solid #6b5628;border-radius:16px;padding:20px;width:min(340px,100%);text-align:center}
+#prank .pkbox h3{margin:0 0 4px;font-family:'Playfair Display',serif;color:#e8c46f}#prank .pkbox .fbx{position:absolute;top:10px;right:12px;background:none;border:0;color:#bbb;font-size:18px;cursor:pointer}
+#prank #pkIn{width:100%;margin:10px 0;text-align:center;text-transform:uppercase;letter-spacing:.15em;font-size:18px;padding:10px;border-radius:10px;border:1px solid #6b5628;background:#050505;color:#f5c542}
+@keyframes pkshake{25%{transform:translate(3px,-2px)}50%{transform:translate(-3px,2px)}75%{transform:translate(2px,3px)}}@keyframes pkspin{from{transform:rotate(-540deg) scale(.2)}}
+body.pkflip .wrap{transform:rotate(180deg);transition:transform .8s}body.pkcomic,body.pkcomic *{font-family:'Comic Sans MS','Comic Sans',cursive!important}
 </style>
 </head>
 <body>
 <div id="annc" role="status"></div><div class="wrap">
- <div class="top"><h1>Mog <span>RNG</span></h1><button id="adminBtn" class="mutebtn" style="margin-left:auto">Admin</button><button id="replayIntro" class="mutebtn" style="margin-left:0">Intro</button><button id="howto" class="mutebtn" style="margin-left:0">How to play</button><button id="saveBtn" class="mutebtn" style="margin-left:0">Save code</button><button id="mute" class="mutebtn" style="margin-left:0" aria-label="Toggle sound"></button><div class="hud" id="hud"></div></div>
+ <div class="top"><h1>Mog <span>RNG</span></h1><button id="adminBtn" class="mutebtn" style="margin-left:auto">Admin</button><button id="replayIntro" class="mutebtn" style="margin-left:0">Intro</button><button id="howto" class="mutebtn" style="margin-left:0">How to play</button><button id="codesBtn" class="mutebtn" style="margin-left:0">Codes</button><button id="saveBtn" class="mutebtn" style="margin-left:0">Save code</button><button id="mute" class="mutebtn" style="margin-left:0" aria-label="Toggle sound"></button><div class="hud" id="hud"></div></div>
  <nav class="tabs"><button data-tab="roll" class="cur">Roll</button><button data-tab="show">Showroom</button><button data-tab="titles">Titles</button><button data-tab="leaders">Leaderboard</button></nav>
 
  <div class="view cur" id="v-roll"><div class="grid">
@@ -643,7 +675,7 @@ button:hover:not(:disabled){background:#1f1c17;border-color:rgba(212,175,106,.5)
    <button class="rollbtn" id="roll">ROLL</button>
    <div class="cd"><i id="cdbar"></i></div>
    <p class="bonus" id="bonus"></p>
-   <div class="row2"><button id="auto">Auto roll</button><button id="aeq">Auto-equip: on</button></div><div id="evt"></div><div id="merch"></div>
+   <div class="row2"><button id="auto">Auto roll</button><button id="aeq">Auto-equip: on</button><button id="fast">Speed mode: off</button></div><button id="pchest" style="display:none;width:100%;margin-top:8px"></button><div id="evt"></div><div id="merch"></div>
    <div class="combo" id="combo"></div><div class="goals" id="goals"></div>
    <p class="note" id="luckinfo"></p>
    <h4 style="font:700 13px 'Barlow Condensed',sans-serif;color:var(--mut);text-transform:uppercase;text-align:left;margin:12px 0 4px">Roll feed</h4>
@@ -664,6 +696,7 @@ button:hover:not(:disabled){background:#1f1c17;border-color:rgba(212,175,106,.5)
   <div class="sub sub-odds"><div id="oddsTop"></div><section class="card"><div class="ohead"><div><h2 style="margin:0">Next upgrade for each feature</h2><p class="odds2" style="margin:2px 0 0">The chance that a single roll upgrades that feature, with your current luck. Hover or tap a card for its story.</p></div><div class="lbsort" id="oSort"></div></div><div id="odds"></div></section><section class="card" style="margin-top:14px"><h2 style="margin:0">What your next roll could be</h2><p class="odds2" style="margin:2px 0 12px">Chance per roll of pulling each rarity class, on any feature. The coloured rows are classes you have reached.</p><div id="famOdds"></div></section></div>
   <div class="sub sub-chars"><section class="card"><h2>Your bully</h2><div id="bullycard"></div></section></div>
   <div class="sub sub-family"><section class="card"><h2>Family tree</h2><div id="ftree"></div></section></div>
+  <div class="sub sub-book"><section class="card"><h2>Collection book</h2><div id="book"></div></section></div>
  </div>
 
  
@@ -676,7 +709,7 @@ button:hover:not(:disabled){background:#1f1c17;border-color:rgba(212,175,106,.5)
   <section class="card"><h2>Rarity index</h2><p class="note" style="margin:0 0 8px">All 200 rarity classes. Every feature has its own name for each class (a Gigachad-class jaw is a "Gigachad Jawline", a Diamond-class nose is a "Diamond Nose", and lower classes get names like Chiselled, Hunter or Coat-Hanger). A coloured cell means you have pulled that class on something; the number is how many times.</p><div class="scroll" id="rindex"></div></section>
   <section class="card" style="margin-top:14px"><h2>Features</h2><div class="scroll" id="cindex"></div></section>
  </div>
- <p class="note">Progress saves in this browser. Press Space or R to roll. <span style="opacity:.6">· Version: 2 Dec, leaderboard faces</span></p>
+ <p class="note">Progress saves in this browser. Press Space or R to roll. <span style="opacity:.6">· Version: 2 Dec, prank codes</span></p>
 </div>
 <aside class="drawer" id="drawer" aria-label="Customise"><div class="dhead"><h2>Customise</h2><button id="dclose">Done</button></div><nav class="ctabs" id="ctabs"></nav><div class="cust" id="cust"></div></aside>
 <div id="toast" aria-live="polite"></div>
@@ -746,6 +779,9 @@ const PARTN={
  rizz:['Zero','Awkward','Dry','Okay','Smooth','Charming','Witty','Silver-Tongue','Magnetic','Unspoken','Heartbreaker','Smooth-Operator','Casanova','Legendary']};
 PARTN.necklen=['Giraffe','Stretched','Lanky','Long','Tallish','Slightly Long','Near-Ideal','Balanced','Proportioned','Harmonious','Ideal','Golden-Ratio','Statue','Renaissance'];
 PARTN.necklenS=['Missing','Turtle','Stubby','Short','Compact','Slightly Short','Near-Ideal','Balanced','Proportioned','Harmonious','Ideal','Golden-Ratio','Statue','Renaissance'];
+PARTN.marks=['Bare','Faint','Light','Sun-Kissed','Speckled','Dusted','Scattered','Cute','Charming','Starry','Beauty-Mark','Model','Golden','Celestial'];
+PARTN.hmut=['Dull','Mousy','Natural','Rich','Glossy','Sun-Lit','Honey','Ash','Platinum','Silver','Rose','Anime Blue','Liquid Gold','Galaxy'];
+PARTN.spose=['Slouched','Stiff','Awkward','Casual','Relaxed','Chin-Up','Confident','Side-Glance','Smirking','Head-Tilt','Model','Smoldering','Megawatt','Iconic'];
 for(const k in PARTN)PARTN[k]=PARTN[k].concat(TOP);
 const FRAG=[['Lynx Africa','the school changing room classic. A rite of passage.'],['Old Spice Original','smells like your grandad, in a good way.'],['Brut','a bold choice from another era.'],['Nautica Voyage','the cheap compliment getter everyone starts with.'],['Davidoff Cool Water','fresh, aquatic, very 90s.'],['CK One','clean and simple. Anyone can wear it.'],['Acqua di Giò','the summer staple. Safe, fresh and liked by everyone.'],['Versace Eros','sweet mint and vanilla. Built for the club.'],['1 Million','the gold bar bottle. Loud and sweet.'],['Le Male','the sailor-torso bottle. Warm, sweet lavender.'],['YSL Y','fresh and sharp. The office crowd loves it.'],['Prada L\'Homme','soft, powdery, smells like money.'],['Bleu de Chanel','smooth and classy. Fits anywhere.'],['Dior Sauvage','the most complimented scent in the room.'],['Tom Ford Oud Wood','smoky, rich and quietly expensive.'],['Le Labo Santal 33','the creamy sandalwood everyone asks about.'],['Parfums de Marly Layton','warm apple and vanilla. A niche crowd-pleaser.'],['Creed Aventus','the legendary pineapple. The king of compliments.'],['Baccarat Rouge 540','sweet, airy and unmistakable. People follow the trail.'],['Clive Christian No. 1','one of the most expensive scents ever made.']];
 const FRAG_C=['Sample','Tester','Travel Spray','After Shave','Cologne','Eau de Toilette','Eau de Parfum','Parfum','Elixir','Extrait'];
@@ -760,6 +796,17 @@ const ITEMS=[
  {k:'height',n:'Height',c:'Body',s:{frame:1}},{k:'frame',n:'Shoulders',c:'Body',s:{frame:.9}},{k:'necklen',n:'Neck length',c:'Body',s:{frame:.4,bone:.15}},{k:'clav',n:'Clavicles',c:'Body',s:{frame:.5,bone:.2}},{k:'neck',n:'Neck',c:'Body',s:{frame:.5,bone:.2}},
  {k:'chest',n:'Chest',c:'Body',s:{frame:.6}},{k:'abs',n:'Abs',c:'Body',s:{frame:.5,skin:.1}},{k:'vtaper',n:'V-taper',c:'Body',s:{frame:.7}},{k:'posture',n:'Posture',c:'Body',s:{frame:.3,aura:.3}},{k:'arms',n:'Arms',c:'Body',s:{frame:.6}},{k:'veins',n:'Veins',c:'Body',s:{frame:.3}},
  {k:'voice',n:'Voice',c:'Aura',s:{aura:.7}},{k:'drip',n:'Drip',c:'Aura',s:{aura:.8}},{k:'scent',n:'Fragrance',c:'Aura',s:{aura:.5}},{k:'conf',n:'Confidence',c:'Aura',s:{aura:.8,eyes:.1}},{k:'rizz',n:'Rizz',c:'Aura',s:{aura:.9}}];
+/* Admin-released features (update 1). They only join the game once an admin releases them. */
+const NEWF=[{k:'marks',n:'Freckles & marks',c:'Skin & hair',s:{skin:.3,aura:.2}},{k:'hmut',n:'Hair colour',c:'Skin & hair',s:{skin:.3,aura:.3}},{k:'spose',n:'Signature pose',c:'Aura',s:{aura:.6}}],NEWK=NEWF.map(f=>f.k),REL_ID='u1';
+let RELEASED=false;try{RELEASED=localStorage.getItem('mogRel_'+REL_ID)==='1'}catch(e){}
+if(RELEASED)ITEMS.push(...NEWF);
+function famI(t){return !t?-1:t>200?20:Math.floor((t-1)/10)}
+function sposeP(E,p){if(p&&p!=='front')return p;const f=famI(E.spose||0);return f>=12?'grin':f>=11?'smolder':f>=9?'tilt':f>=8?'smirk':f>=7?'glance':f>=5?'chin':p}
+function hmutC(E,c){const f=famI(E.hmut||0);return f>=13?'#8f5bff':f===12?'#f5c542':f===11?'#3d8bfd':f===10?'#ff6fae':f===9?'#b8bcc6':f===8?'#ece6d6':c}
+function marksSVG(E){const f=famI(E.marks||0);if(f<0)return '';const pts=[[104,119],[109,122],[101,123],[113,117],[107,126],[136,119],[131,122],[139,123],[127,117],[133,126],[117,121],[123,121],[111,114],[129,114]];
+ const n=Math.min(pts.length,2+f),gold=f>=12,col=f>=13?'#c9a8ff':gold?'#f5c542':'#9a5a34';
+ let s=pts.slice(0,n).map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${.7+(i%3)*.2}" fill="${col}" opacity="${gold?.95:.6}"/>`).join('');
+ if(f>=10)s+=`<circle cx="141" cy="134" r="1.6" fill="#2a160e"/>`;return s}
 const IT=Object.fromEntries(ITEMS.map(i=>[i.k,i]));
 const heightIn=t=>64+Math.round(16*Math.sqrt(t/NT)),ftin=i=>`${Math.floor(i/12)}'${i%12}"`,cm=i=>Math.round(i*2.54);
 const STATS=[['bone','Bone structure','#ff5a36'],['eyes','Eye area','#3f7bff'],['skin','Skin & hair','#19d38a'],['frame','Frame','#f2c14e'],['aura','Aura','#ff2d7a']];
@@ -832,6 +879,7 @@ function setProgress(st){const ks=st.parts==='any'?ITEMS.map(i=>i.k):st.parts;re
 const activeSets=()=>[];
 function applySets(s){s={...s};for(const st of activeSets())for(const k in st.b)s[k]*=1+st.b[k];return s}
 const ADJ={jaw:'Jawed',chin:'Chinned',cheek:'Cheeked',maxilla:'Faced',eyes:'Eyed',tilt:'Eyed',brows:'Browed',nose:'Nosed',lips:'Lipped',smile:'Smiling',harmony:'Featured',skin:'Skinned',hairline:'Haired',hair:'Haired',height:'Framed',frame:'Shouldered',clav:'Collared',neck:'Necked',necklen:'Necked',chest:'Chested',abs:'Cored',vtaper:'Backed',posture:'Standing',voice:'Voiced',drip:'Dressed',scent:'Scented',conf:'Minded',rizz:'Tongued',eyecol:'Eyed',teeth:'Toothed',beard:'Bearded',dimples:'Dimpled',arms:'Armed',veins:'Veined',tan:'Tanned'};
+ADJ.marks='Freckled';ADJ.hmut='Haired';ADJ.spose='Posed';
 function title(){const r=ITEMS.filter(i=>G.eq[i.k]>0).sort((a,b)=>G.eq[b.k]-G.eq[a.k]);if(r.length<2)return 'The Day-One Normie';const a=r[0],b=r.find(x=>famWord(x.k)!==famWord(a.k))||r[1];return `The ${famWord(a.k)}-${ADJ[a.k]} ${famWord(b.k)}`}
 const LORE={Soft:'more marshmallow than marble. For now.',Weak:'hides behind a turtleneck.',Sleepy:'looks like it needs a nap.',Negative:'gravity is winning this one.',Sparse:'could use a little faith.',Bulbous:'it has character. Lots of it.',Receding:'is on a strategic retreat.',Pencil:'could be used to write a shopping list.',Squeaky:'hits notes only dogs can hear.',Crusty:'has a stain nobody mentions.','Gym-Bag':'smells like a forgotten locker.',Nervous:'apologises to furniture.',Zero:'once said "you too" to a waiter.',Slouched:'is part question mark.',Hunter:'locks onto a target and never lets go.',Wolf:'stares across the room and the music stops.',Chiselled:'could cut a block of cheese.',Razor:'needs a safety warning.',Granite:'is listed on geological surveys.',Superhero:'casts a cape-shaped shadow.',Zygo:'casts a shadow on the lower face.','Coat-Hanger':'clothes hang off it like a mannequin.',Swimmer:'looks like an Olympic warm-up.',Giraffe:'can see the back row at concerts.',Skyscraper:'has its own weather system.','Six-Pack':'can grate cheese.','Eight-Pack':'has abs on its abs.',Siren:'people walk into poles looking at it.',Fox:'tilts upwards like a smirk.','Cut-Glass':'catches the light like crystal.',Glass:'you can see your reflection in it.',Hollywood:'needs sunglasses to look at.',Baritone:'makes podcasts sound like movies.',Narrator:'everything it says sounds like a trailer.','Old-Money':'smells like a yacht.',Oud:'enters the room three seconds before you.',Sigma:'walks alone. Always on purpose.','Main-Character':'has background music nobody else can hear.',Casanova:'has never been left on read.',Renaissance:'should be in a museum.','Golden-Ratio':'a maths teacher cried.',Lion:'mane enough for a pride.','Shampoo-Ad':'moves in slow motion by default.',Golden:'shines under the ring light.',Diamond:'basically flawless and very expensive.',Runway:'already booked for next season.',Gigachad:'the meme, but real.',Adonis:'ancient sculptors are jealous.',Mogger:'mogs everything within a mile. Including mirrors.',Ascended:'is not of this world. Nobody knows how you got it.'};
 function lore(k,ti=G.eq[k]){const w=famWord(k,ti),n=IT[k].n;if(!ti)return `${n}: completely untouched. Every glow up starts somewhere.`;if(k==='scent'&&ti<=200){const f=FRAG[Math.floor((ti-1)/10)];return `${TN(k,ti)}: ${f[1]}`}if(LORE[w])return `${w} ${n}: ${LORE[w]}`;const f=Math.floor((ti-1)/10);return `${w} ${n}: `+(f<4?'a decent start. Keep rolling.':f<8?'people at the gym are starting to notice.':f<12?'strangers do a double take.':f<16?'model scouts keep sliding into the DMs.':'a once-in-a-generation feature.')}
@@ -852,7 +900,7 @@ const POSTL=["Told you. Stay in the mirror.","Two-nil. Go back to rolling.","The
 const DEF={v:1,cash:0,rolls:0,luck:0,speed:0,auto:false,eq:{},col:{},div:0,rank:0,w:0,l:0,ko:0,best:0,bestK:null,hype:0,aeq:true,crowns:[],archs:['normie'],arch:'normie',angs:['front'],ang:'front',sigs:[],sig:null,cos:Object.fromEntries(COSK.map(k=>[k,[0]])),cosSel:Object.fromEntries(COSK.map(k=>[k,0])),inj:null,rival:null,bestKO:null,fans:0,tl:[],muted:false,gr:false,evt:null,evtNext:0,r2:{},r2b:{},twin:null,merch:null,merchNext:0,ach:{},title:null,bullyBeat:[],bullyTxt:0,tree:[],heir:null,heirPick:null,comp:0,layer:null,combos:[],friends:{},fsent:{},fproc:[],pass:null,barberFree:0,lastPull:null,look:{skin:2,hair:1,hcol:1,iris:0,beard:0,name:'Glow Kid',nick:'Day One'}};
 let G=JSON.parse(JSON.stringify(DEF));
 try{const s=JSON.parse(localStorage.getItem('mogrng1')||'null');if(s)G={...G,...s,look:{...G.look,...(s.look||{})},cos:{...G.cos,...(s.cos||{})},cosSel:{...G.cosSel,...(s.cosSel||{})}}}catch(e){}
-{const vs=Object.values(G.eq).filter(v=>typeof v==='number').sort((a,b)=>a-b),med=vs.length&&G.rolls?Math.min(200,vs[Math.floor(vs.length/2)]):0;ITEMS.forEach(it=>{if(G.eq[it.k]==null){G.eq[it.k]=med;if(med)G.col[it.k+'|'+med]=(G.col[it.k+'|'+med]||0)+1}})}
+{const vs=Object.values(G.eq).filter(v=>typeof v==='number').sort((a,b)=>a-b),med=vs.length&&G.rolls?Math.min(200,vs[Math.floor(vs.length/2)]):0;ITEMS.forEach(it=>{if(G.eq[it.k]==null){if(NEWK.includes(it.k)){G.eq[it.k]=0;return}G.eq[it.k]=med;if(med)G.col[it.k+'|'+med]=(G.col[it.k+'|'+med]||0)+1}})}
 const today=()=>new Date().toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'});
 if(!G.tl||!G.tl.length)G.tl=[{d:today(),r:G.rolls,t:'Looked in the mirror and decided to glow up',c:'#a9adb5'}];
 if(!G.rival)G.rival={name:`${pick(FIRST)} "${pick(NICK)}" ${pick(LAST)}`,met:0,res:[]};
@@ -861,7 +909,7 @@ const eff=(div,rank)=>div*11+(rank<=100?rank/10:10+(rank-100));const gi=()=>eff(
 let luckMult=()=>(1+G.luck*.25)*(G.hype>0?3:1)*Math.pow(1.5,G.rebirths||0);
 const rbNeed=()=>10000*Math.pow(3,G.rebirths||0),bullyBeat=()=>G.rival.res.includes('W'),canRebirth=()=>G.cash>=rbNeed()&&bullyBeat();
 const isBonus=()=>(G.rolls+1)%10===0;
-const cdMs=()=>Math.max(120,Math.round(1000*Math.pow(.86,G.speed)*Math.pow(.88,G.rebirths||0)));
+const cdMs=()=>Math.max(G.fast?80:120,Math.round(1000*Math.pow(.86,G.speed)*Math.pow(.88,G.rebirths||0)*(G.fast?.35:1)));
 const genTier=r=>Math.min(NT-1,r*14),rbLuck=r=>Math.pow(1.5,r),rbFaster=r=>Math.round((1-Math.pow(.88,r))*100);
 const keepDefault=()=>ITEMS.reduce((a,it)=>G.eq[it.k]>G.eq[a]?it.k:a,ITEMS[0].k),keepK=()=>G.keepK&&IT[G.keepK]?G.keepK:keepDefault();
 const cost={luck:()=>150*Math.pow(1.55,G.luck),speed:()=>120*Math.pow(1.5,G.speed),auto:()=>300,hype:()=>400*Math.pow(1.12,gi()),spa:()=>150*Math.pow(1.12,gi())};
@@ -902,7 +950,7 @@ function figure(id,opt={}){
  const hlk=mine&&lastUp&&Date.now()-lastUp.at<6000?lastUp.k:null;
  const P=(k,inner)=>`<g data-part="${k}" class="${hlk===k?'hl':''}${id==='m'&&selPart===k?' psel':''}" style="--hc:${tier(k)}">${inner}</g>`;
  const sk=mix(LOOK.skin[L.skin],'#a8693c',.28*b('tan')),dk=mix(sk,'#2a1208',.38),sh=mix(sk,'#000000',.14),lip=mix(sk,'#b0354a',.42);
- const pose=cs('pose')[3],fit=cs('fit'),hs=cs('hstyle'),own=hs[3]==='own',hc=own?LOOK.hcol[L.hcol]:hs[1],HST=own?['buzz','short','curly','long','bald'][L.hair]:hs[3];
+ const pose=sposeP(E,cs('pose')[3]),fit=cs('fit'),hs=cs('hstyle'),own=hs[3]==='own',hc=hmutC(E,own?LOOK.hcol[L.hcol]:hs[1]),HST=own?['buzz','short','curly','long','bald'][L.hair]:hs[3];
  const def=x=>Math.min(.6,.12+x*.55);
  const pb=b('posture'),sy=226+(1-pb)*5,nlq=b('necklen'),hdy=(1-pb)*7+22+(E.necklen%2?1:-1)*(1-nlq)*24,sw=56+26*b('frame')+6*b('vtaper'),ww=sw-8-22*b('vtaper'),nw=30+18*b('neck');
  let h='';
@@ -1007,6 +1055,7 @@ function figure(id,opt={}){
  M+=`<ellipse cx="120" cy="${my+low*.6}" rx="${mw*.32}" ry="1.2" fill="#fff" opacity=".3"/>`;H+=P('lips',M)+P('smile',`<path d="M${120-mw-2} ${my-c-1} q-2 1 -1 3 M${120+mw+2} ${my-cR-1} q2 1 1 3" fill="none" stroke="${dk}" stroke-opacity="${.15+.3*smq}" stroke-width="1"/>`);
  /* marks + facial hair */
  const mk=cs('mark')[3];
+ H+=P('marks',marksSVG(E));if(mine&&typeof prankOn==='function'&&prankOn('clown'))H+=`<circle cx="120" cy="133" r="7" fill="#e0242b" stroke="#120d0e" stroke-width="1.5"/><circle cx="117.5" cy="130.5" r="1.8" fill="#fff" opacity=".75"/>`;
  if(mk==='mole')H+=`<circle cx="${120+cw*.5}" cy="132" r="1.5" fill="#3a2216"/>`;
  else if(mk==='freckles')H+=[[106,118],[110,121],[103,122],[134,118],[130,121],[137,122],[114,116],[126,116]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".9" fill="#a0603a" opacity=".7"/>`).join('');
  if(mk!=='dimples'&&b('dimples')>.55)H+=`<path d="M${120-mw-6} ${my+1} q-1 3 1 5 M${120+mw+6} ${my+1} q1 3 -1 5" fill="none" stroke="${dk}" stroke-opacity="${.2+.5*b('dimples')}" stroke-width="1.2"/>`;
@@ -1120,6 +1169,7 @@ function finishRoll(L,bonus){
  if(t.o>=100){combo++;if(combo>=2){SFX.combo(combo);const cb=$('combo');cb.classList.remove('pop');void cb.offsetWidth;cb.classList.add('pop')}}else combo=0;
  if(tease&&t.o<1e5){const te=$('tease');te.innerHTML=`SO CLOSE! <small>The spin flew past ${esc(TN(tease.it.k,tease.t.i)+' '+tease.it.n)}</small>`;te.classList.remove('go');void te.offsetWidth;te.classList.add('go');SFX.boo()}
  tease=null;
+ if(Math.random()<1/PIRATE_ODDS){G.pirate=(G.pirate||0)+1;G.pirateUntil=Math.max(Date.now(),G.pirateUntil||0)+14*60e3;tl('Found a Pirate Token ☠','#f5c542');big={h:'☠ PIRATE TOKEN ☠',n:'Pirate Token',s:'1 in 137,500 · 3x luck for 14 minutes',c:'#f5c542',o:137500}}
  if(t.o<1000&&eq)SFX.up();else if(t.o>=1000&&t.o<1e5)SFX.ding();
  if(Math.random()<1/COS_DROP){const cat=pick(COSACT),its=COS[cat].items,S=its.reduce((a,x)=>a+(x[2]?1/x[2]:0),0);let u=Math.random()*S,i=its.length-1;for(let j=0;j<its.length;j++){if(!its[j][2])continue;u-=1/its[j][2];if(u<0){i=j;break}}
   const nw=!G.cos[cat].includes(i);if(nw)G.cos[cat].push(i);else G.cash+=25*Math.pow(1.12,gi());
@@ -1880,7 +1930,7 @@ function renderBoard(){if(!$('lb'))return;
  if(lbSort==='online')rows=rows.filter(([u,p])=>p.online);
  rows.sort((a,b)=>lbSort==='comp'?((+b[1].comp||0)-(+a[1].comp||0)):lbSort==='rebirths'?((+b[1].rebirths||0)-(+a[1].rebirths||0))||((+b[1].score||0)-(+a[1].score||0)):((+b[1].score||0)-(+a[1].score||0)));
  rows=rows.slice(0,50);
- $('lb').innerHTML=rows.map(([u,p],i)=>`<div class="lbrow ${u===NET.uid?'me':''}" data-u="${esc(u)}" title="Tap to see their face"><span class="pos">${i+1}</span><span class="nm"><span class="dot ${p.online?'live':''}"></span>${esc(p.name)}${u===NET.uid?' <span class="odds2">(you)</span>':''}<br><span class="odds2">${esc(p.rank||'')}${p.record?' · '+esc(p.record):''}</span></span><span class="odds2">${+p.rebirths?'✦ '+(+p.rebirths):''}</span><span class="sc">${lbSort==='comp'?fmtK(+p.comp||0)+'<small class="odds2"> compliments</small>':(+p.score||0).toFixed(2)}</span></div>`).join('')||'<div class="offline">Nobody on the board yet.</div>';
+ $('lb').innerHTML=rows.map(([u,p],i)=>`<div class="lbrow ${u===NET.uid?'me':''}" data-u="${esc(u)}" title="Tap to see their face"><span class="pos">${i+1}</span><span class="nm"><span class="dot ${p.online?'live':''}"></span>${esc(p.name)}${+p.pirate?' <span title="Pirate Token">☠️</span>':''}${u===NET.uid?' <span class="odds2">(you)</span>':''}<br><span class="odds2">${esc(p.rank||'')}${p.record?' · '+esc(p.record):''}</span></span><span class="odds2">${+p.rebirths?'✦ '+(+p.rebirths):''}</span><span class="sc">${lbSort==='comp'?fmtK(+p.comp||0)+'<small class="odds2"> compliments</small>':(+p.score||0).toFixed(2)}</span></div>`).join('')||'<div class="offline">Nobody on the board yet.</div>';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lbs]');if(b){lbSort=b.dataset.lbs;renderBoard()}});
 $('bcOk').addEventListener('click',()=>$('bcast').classList.remove('show'));
@@ -2468,6 +2518,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('#saveBtn,#sbClos
  else if(b.id==='sbLoad'){const msg=$('sbMsg2');try{const o=readSaveCode($('sbIn').value);if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Tap again to replace your progress';msg.textContent=`Save found: ${o.look&&o.look.name?o.look.name:'Player'}, ${o.rolls||0} rolls, ${o.rebirths||0} rebirths.`;return}
   localStorage.setItem('mogrng1',JSON.stringify(o));save=()=>{};msg.textContent='Loaded. Restarting…';setTimeout(()=>location.reload(),400)}catch(x){msg.textContent=x.message;msg.style.color='#e0806e';delete b.dataset.sure;b.textContent='Load save'}}});
 
+/* Pirate Token: 1 in 137,500 on every roll (same odds as Fortnite's), luck does not change it */
+const PIRATE_ODDS=137500;
+{const _lmP=luckMult;luckMult=function(){return _lmP.apply(this,arguments)*(Date.now()<(G.pirateUntil||0)?3:1)}}
+{const _pfP=profile;profile=function(){const p=_pfP();p.pirate=G.pirate||0;return p}}
 /* leaderboard: click a name to see their face */
 {const _pf=profile;profile=function(){const p=_pf(),L=G.look||{};p.face={eq:{...G.eq},cos:{...G.cosSel},look:{skin:L.skin|0,hair:L.hair|0,hcol:L.hcol|0,iris:L.iris|0,beard:L.beard|0}};return p}}
 function openFace(u){const all={...(NET.board||{}),...NET.players},p=all[u];if(!p)return;
@@ -2478,10 +2532,99 @@ function openFace(u){const all={...(NET.board||{}),...NET.players},p=all[u];if(!
   const best=ITEMS.map(it=>[it,+f.eq[it.k]||0]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,6);
   top=best.map(([it,ti])=>{const T=TIERS[Math.min(ti,TIERS.length-1)];return `<div class="fbrow"><span>${esc(it.n)}</span><b style="color:${T.c}">${esc(TN(it.k,ti))}</b><small>1 in ${short(T.o)}</small></div>`}).join('')}
  else pic=`<div class="offline" style="padding:40px 10px">This player hasn't shared their face yet. It shows up after they roll on the newest version.</div>`;
- m.innerHTML=`<div class="fbcard"><button class="fbx" id="fbClose">✕</button><h3>${esc(p.name)}${me?' <span class="odds2">(you)</span>':''}</h3><div class="odds2">${esc(p.rank||'')} · Mog score <b>${(+p.score||0).toFixed(2)}</b>${+p.rolls?' · '+fmtK(+p.rolls)+' rolls':''}</div><div class="fbpic">${pic}</div>${top?`<div class="fbtop"><div class="odds2" style="margin-bottom:4px">Best features</div>${top}</div>`:''}</div>`;
+ m.innerHTML=`<div class="fbcard"><button class="fbx" id="fbClose">✕</button><h3>${esc(p.name)}${me?' <span class="odds2">(you)</span>':''}</h3><div class="odds2">${esc(p.rank||'')} · Mog score <b>${(+p.score||0).toFixed(2)}</b>${+p.rolls?' · '+fmtK(+p.rolls)+' rolls':''}</div>${+p.pirate?`<div style="color:#f5c542;margin-top:4px">☠️ ${+p.pirate} Pirate Token${+p.pirate>1?'s':''}</div>`:''}<div class="fbpic">${pic}</div>${top?`<div class="fbtop"><div class="odds2" style="margin-bottom:4px">Best features</div>${top}</div>`:''}</div>`;
  m.classList.add('show')}
 document.addEventListener('click',e=>{if(e.target.id==='facebox'||e.target.closest('#fbClose')){$('facebox').classList.remove('show');return}
  const r=e.target.closest('.lbrow[data-u]');if(r)openFace(r.dataset.u)});
+/* World Firsts: the first player to hit each milestone is named forever */
+const WF=[
+ ['r1e5','First 1 in 100K pull',()=>TIERS[G.best||0].o>=1e5],
+ ['r1e6','First 1 in 1M pull',()=>TIERS[G.best||0].o>=1e6],
+ ['r1e7','First 1 in 10M pull',()=>TIERS[G.best||0].o>=1e7],
+ ['r1e8','First 1 in 100M pull',()=>TIERS[G.best||0].o>=1e8],
+ ['pirate','First Pirate Token ☠️',()=>(G.pirate||0)>0],
+ ['reb','First rebirth',()=>(G.rebirths||0)>0],
+ ['cel','First Celestial',()=>(G.best||0)>=201],
+ ['myth','First Mythic',()=>(G.best||0)>=202],
+ ['asc','First Ascended',()=>(G.best||0)>=203]];
+G.wf=G.wf||{};
+function wfHolders(){const all={...(NET.board||{}),...NET.players},h={};
+ for(const [u,p] of Object.entries(all)){if(!p||!p.name||!p.wf||isBanned(u))continue;for(const [k,t] of Object.entries(p.wf)){if(!h[k]||+t<h[k].t)h[k]={u,n:p.name,t:+t}}}
+ if(NET.uid)for(const [k,t] of Object.entries(G.wf||{})){if(!h[k]||+t<h[k].t)h[k]={u:NET.uid,n:G.look.name,t:+t}}
+ return h}
+function wfCheck(){G.wf=G.wf||{};let ch=false;for(const [k,n,ok] of WF){if(G.wf[k]||!ok())continue;
+  const before=wfHolders()[k];G.wf[k]=Date.now();ch=true;
+  if(NET.on&&!before){tl(`WORLD FIRST: ${n}`,'#f5c542');setTimeout(()=>{const go=()=>{if(cutOpen)return setTimeout(go,400);cutscene({h:'🌍 WORLD FIRST 🌍',n,s:'Nobody on the leaderboard has done this before. Your name is on it forever.',c:'#f5c542',o:1e9})};go()},1200)}}
+ if(ch)save()}
+{const _pfW=profile;profile=function(){const p=_pfW();p.wf={...(G.wf||{})};return p}}
+{const _frW=finishRoll;finishRoll=function(){const r=_frW.apply(this,arguments);try{wfCheck()}catch(e){}return r}}
+function renderWF(){let el=$('wfBox');if(!el){const lb=$('lbSort');if(!lb)return;el=document.createElement('div');el.id='wfBox';lb.parentNode.insertBefore(el,lb)}
+ if(!NET.on){el.innerHTML='';return}const h=wfHolders();
+ el.innerHTML=`<div class="wfh">🌍 World Firsts</div><div class="wfg">${WF.map(([k,n])=>{const x=h[k];return `<div class="wfc ${x?'got':''} ${x&&x.u===NET.uid?'mine':''}" ${x?`data-u="${esc(x.u)}"`:''}><span>${esc(n)}</span><b>${x?esc(x.n):'Unclaimed'}</b><small>${x?new Date(x.t).toLocaleDateString():'Be the first'}</small></div>`}).join('')}</div>`}
+{const _rbW=renderBoard;renderBoard=function(){_rbW.apply(this,arguments);renderWF()}}
+document.addEventListener('click',e=>{const c=e.target.closest('.wfc[data-u]');if(c&&typeof openFace==='function')openFace(c.dataset.u)});
+setTimeout(()=>{try{wfCheck()}catch(e){}},4000);
+/* Speed mode, Pirate chest, Collection book */
+{const _lmF=luckMult;luckMult=function(){return _lmF.apply(this,arguments)*(G.fast?.75:1)*bookLuck()}}
+function bookStats(){const got=new Set();for(const [k,c] of Object.entries(G.col||{})){const [f,t]=k.split('|');if(+t>0&&c>0)got.add(f+'|'+t)}const tot=ITEMS.length*NT;return{got,n:got.size,tot,pct:got.size/tot*100}}
+function bookLuck(){const p=bookStats().pct;return 1+Math.floor(p/10)*.05}
+function renderBook(){const el=$('book');if(!el)return;const B=bookStats();
+ const fams=[];for(let f=0;f<20;f++)fams.push({lo:f*10+1,hi:f*10+10,c:TIERS[f*10+1].c,n:TIERS[f*10+1].n.split(' ').slice(1).join(' ')});[201,202,203].forEach(i=>fams.push({lo:i,hi:i,c:TIERS[i].c,n:TIERS[i].n}));
+ const rows=ITEMS.map(it=>{let have=0;const cells=fams.map(F=>{let h=0;for(let i=F.lo;i<=F.hi;i++)if(B.got.has(it.k+'|'+i))h++;have+=h;const fr=h/(F.hi-F.lo+1);return `<i title="${esc(F.n)}: ${h}/${F.hi-F.lo+1}" style="background:${fr?F.c:'transparent'};opacity:${fr?.25+.75*fr:1}"></i>`}).join('');
+  return `<div class="bkrow"><span class="bkn">${esc(it.n)}</span><span class="bkc">${cells}</span><span class="bkp">${have}/${NT}</span></div>`}).join('');
+ const nb=Math.floor(B.pct/10+1)*10;
+ el.innerHTML=`<div class="bkhd"><div><b>${B.pct.toFixed(2)}%</b> complete<br><span class="odds2">${B.n.toLocaleString()} of ${B.tot.toLocaleString()} feature tiers pulled</span></div><div class="bkbonus">Book bonus: <b>+${Math.round((bookLuck()-1)*100)}% luck</b><br><span class="odds2">+5% more at ${nb}%</span></div></div>
+ <div class="bkbar"><div style="width:${Math.min(100,B.pct)}%"></div></div>
+ <p class="odds2">Each square is a rarity family (rarest on the right). The brighter it is, the more of its 10 grades you have pulled. The last 3 are Celestial, Mythic and Ascended.</p>${rows}`}
+function pirateLeft(){return Math.max(0,(G.pirate||0)-(G.pirateSpent||0))}
+function chestTier(){const c=[];for(let i=1;i<=NT;i++)if(TIERS[i].o>=1e6)c.push(i);const S=c.reduce((a,i)=>a+1/TIERS[i].o,0);let u=Math.random()*S;for(const i of c){u-=1/TIERS[i].o;if(u<0)return i}return c[0]}
+function openChest(){if(rolling||cutOpen||pirateLeft()<1)return;G.pirateSpent=(G.pirateSpent||0)+1;const ti=chestTier();tl('Opened a Pirate Chest ☠️','#f5c542');toast('☠️ Pirate Chest','Guaranteed 1 in 1M+ pull!','#f5c542');SFX.big&&SFX.big();
+ const _pt=pickTier;pickTier=()=>ti;try{finishRoll(luckMult(),false)}finally{pickTier=_pt}}
+function renderC3(){const f=$('fast');if(f){f.textContent='Speed mode: '+(G.fast?'on':'off');f.classList.toggle('on2',!!G.fast);f.title='Rolls about 3x faster, with 25% less luck'}
+ const pc=$('pchest');if(pc){const n=pirateLeft();pc.style.display=n?'':'none';pc.textContent=`☠️ Open Pirate Chest (${n})`}}
+{const _rC3=render;render=function(){const r=_rC3.apply(this,arguments);try{renderC3();if(tab==='show'&&showSub==='book')renderBook()}catch(e){}return r}}
+document.addEventListener('click',e=>{const b=e.target.closest('#fast,#pchest');if(!b)return;if(b.id==='fast'){G.fast=!G.fast;save();render()}else openChest()});
+{const _sn=renderShowNav;renderShowNav=function(){_sn.apply(this,arguments);const nav=$('showNav');if(!nav||nav.querySelector('[data-sub=book]'))return;const b=document.createElement('button');b.dataset.sub='book';b.className=showSub==='book'?'sel':'';b.textContent=`Book · ${Math.floor(bookStats().pct)}%`;const od=nav.querySelector('[data-sub=odds]');od?od.after(b):nav.appendChild(b)}}
+/* Release control: admin button writes mod/_release, every open browser plays the cutscene then refreshes */
+function relFx(on){if($('relfx'))return;const d=document.createElement('div');d.id='relfx';
+ d.innerHTML=on?`<div class="rfin"><div class="rfk">NEW UPDATE</div><div class="rft">${NEWF.length} new features to roll for</div><div class="rfl">${NEWF.map(f=>`<span>${esc(f.n)}</span>`).join('')}</div><div class="rfc">Refreshing in <b id="rfn">6</b></div></div>`
+  :`<div class="rfin"><div class="rfk">UPDATE</div><div class="rft">Game updated</div><div class="rfc">Refreshing in <b id="rfn">4</b></div></div>`;
+ document.body.appendChild(d);try{SFX.big&&SFX.big()}catch(e){}let n=on?6:4;const t=setInterval(()=>{n--;const b=$('rfn');if(b)b.textContent=n;if(n<=0){clearInterval(t);try{save()}catch(e){}location.reload()}},1000)}
+function relWatch(){try{firebase.database().ref('mod/_release').on('value',v=>{const r=v.val()||{},on=!!r[REL_ID];
+ if(on&&!RELEASED){try{localStorage.setItem('mogRel_'+REL_ID,'1')}catch(e){}relFx(true)}
+ else if(!on&&RELEASED&&r.set){try{localStorage.removeItem('mogRel_'+REL_ID)}catch(e){}relFx(false)}})}catch(e){}}
+{const t=setInterval(()=>{if(typeof NET!=='undefined'&&NET.on&&NET.uid){clearInterval(t);relWatch()}},800)}
+function relHTML(){return `<h3>New features</h3><div class="relbox"><p class="odds2" style="margin:0 0 6px">${NEWF.map(f=>esc(f.n)).join(' · ')}</p>
+ <p class="odds2" style="margin:0 0 8px">Status: <b style="color:${RELEASED?'#19d38a':'#e8c46f'}">${RELEASED?'Released to everyone':'Hidden'}</b></p>
+ ${RELEASED?`<button class="go2" id="relOff">Hide them again</button>`:`<button class="go2" id="relGo">Release to everyone</button>`}
+ <p class="odds2" style="margin:6px 0 0">Everyone with the game open sees a cutscene, then their page refreshes.</p></div>`}
+{const _loR=liveOpsHTML;liveOpsHTML=function(){const h=_loR.apply(this,arguments);return (NET.on&&NET.admin&&lbOK)?relHTML()+h:h}}
+$('adm').addEventListener('click',e=>{const b=e.target.closest('#relGo,#relOff');if(!b)return;e.stopPropagation();
+ if(b.id==='relGo'){if(!confirm('Release the new features to everyone? Every open game will play the cutscene and refresh.'))return;firebase.database().ref('mod/_release').set({[REL_ID]:Date.now(),set:true})}
+ else{if(!confirm('Hide the new features again? Everyone will refresh.'))return;firebase.database().ref('mod/_release').set({set:true})}},true);
+/* Prank codes: give a friend a code, they type it in, they get tricked. Everything is temporary and harmless. */
+const PRANKS={
+ FREEDIVINE:{d:'Fake 1 in 100 billion Ascended pull, then a clown "GOT YOU"'},
+ FREEPIRATE:{d:'Fake "deleting your save" bar, then "just kidding"'},
+ ADMINACCESS:{d:'Fake "you have been banned" screen, then "just kidding"'},
+ GIGACHAD:{d:'Gives their character a clown nose for 10 minutes'},
+ MAXLUCK:{d:'Flips their whole screen upside down for 30 seconds'},
+ FREEDRIP:{d:'Turns the whole game into Comic Sans for 3 minutes'}};
+const PK={};const prankOn=k=>Date.now()<(PK[k]||0);
+function pkOverlay(html,cls){let d=$('prank');if(!d){d=document.createElement('div');d.id='prank';document.body.appendChild(d)}d.className=cls||'';d.innerHTML=html;d.style.display='flex';return d}
+function pkGot(msg){const d=pkOverlay(`<div class="pkin"><div class="pkclown">🤡</div><div class="pkt">GOT YOU</div><div class="pks">${msg}</div><button class="go2" id="pkClose">Okay that was funny</button></div>`,'got');try{SFX.down&&SFX.down()}catch(e){}}
+function runPrank(c){
+ if(c==='FREEDIVINE'){const T=TIERS[203];pkOverlay(`<div class="pkin"><div class="pkk">✦ CODE REDEEMED ✦</div><div class="pkt" style="color:${T.c}">${esc(T.n)}</div><div class="pks">1 in 100,000,000,000 · the rarest pull in the game</div></div>`,'divine');try{SFX.big&&SFX.big()}catch(e){}setTimeout(()=>pkGot('There is no free divine. Somebody pranked you.'),3800)}
+ else if(c==='FREEPIRATE'){const d=pkOverlay(`<div class="pkin"><div class="pkk" style="color:#ff5a5a">⚠ ERROR 0x8BADF00D</div><div class="pkt" style="font-size:28px">Deleting your save…</div><div class="pkbar"><div id="pkb"></div></div><div class="pks" id="pkp">0%</div></div>`,'wipe');let p=0;const t=setInterval(()=>{p+=Math.random()*9;if(p>=97){clearInterval(t);setTimeout(()=>pkGot('Your save is completely fine. Somebody pranked you.'),900);p=97}const b=$('pkb');if(b){b.style.width=p+'%';$('pkp').textContent=Math.floor(p)+'% · do not close this tab'}},180)}
+ else if(c==='ADMINACCESS'){pkOverlay(`<div class="pkin"><div class="pkk" style="color:#ff5a5a">ACCOUNT ACTION</div><div class="pkt" style="color:#ff5a5a">You have been banned</div><div class="pks">Reason: trying to get admin with a code. This is permanent.</div></div>`,'ban');setTimeout(()=>pkGot('You are not banned. Somebody pranked you.'),4200)}
+ else if(c==='GIGACHAD'){PK.clown=Date.now()+10*60e3;render();toast('Code redeemed','Gigachad mode… or is it? 🤡','#ff2d7a')}
+ else if(c==='MAXLUCK'){PK.flip=Date.now()+30e3;document.body.classList.add('pkflip');toast('Code redeemed','MAX LUCK ACTIVATED','#f5c542');setTimeout(()=>document.body.classList.remove('pkflip'),30e3)}
+ else if(c==='FREEDRIP'){document.body.classList.add('pkcomic');toast('Code redeemed','Drip applied to the whole game','#3d8bfd');setTimeout(()=>document.body.classList.remove('pkcomic'),180e3)}}
+function openCodes(){const m=pkOverlay(`<div class="pkbox"><button class="fbx" id="pkClose">✕</button><h3>Redeem a code</h3><p class="odds2">Got a code from a friend? Type it here.</p><input id="pkIn" maxlength="24" placeholder="ENTER CODE" autocomplete="off"><button class="go2" id="pkGo">Redeem</button><p class="odds2" id="pkErr"></p></div>`,'codes');setTimeout(()=>$('pkIn')&&$('pkIn').focus(),50)}
+function redeem(){const c=($('pkIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!PRANKS[c]){$('pkErr').textContent='That code doesn’t exist.';return}$('prank').style.display='none';runPrank(c)}
+document.addEventListener('click',e=>{if(e.target.closest('#codesBtn'))openCodes();else if(e.target.closest('#pkGo'))redeem();else if(e.target.closest('#pkClose')){$('prank').style.display='none'}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pkIn'){e.preventDefault();redeem()}if(e.target.id==='pkIn')e.stopPropagation()},true);
+{const _loP=liveOpsHTML;liveOpsHTML=function(){const h=_loP.apply(this,arguments);return (NET.on&&NET.admin&&lbOK)?h+`<h3>Prank codes</h3><div class="relbox">${Object.entries(PRANKS).map(([k,v])=>`<div style="margin:4px 0"><b style="color:#f5c542;letter-spacing:.05em">${k}</b> <span class="odds2">· ${esc(v.d)}</span></div>`).join('')}<p class="odds2" style="margin:6px 0 0">Give someone a code and tell them to type it into <b>Codes</b> at the top of the game. Nothing is really changed or deleted.</p></div>`:h}}
 /* leaderboard: Firebase on for the leaderboard only */
 netInit();
 G.arch='normie';G.ang='front';G.sig=null;G.inj=null;['pose','light','mark','celeb'].forEach(k=>G.cosSel[k]=0);
