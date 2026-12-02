@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mog RNG</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-database-compat.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
 /* ===== PASTE YOUR FIREBASE CONFIG HERE (see SETUP.md). Leave apiKey empty to play offline. ===== */
@@ -621,7 +624,7 @@ button:hover:not(:disabled){background:#1f1c17;border-color:rgba(212,175,106,.5)
 <body>
 <div id="annc" role="status"></div><div class="wrap">
  <div class="top"><h1>Mog <span>RNG</span></h1><button id="adminBtn" class="mutebtn" style="margin-left:auto">Admin</button><button id="replayIntro" class="mutebtn" style="margin-left:0">Intro</button><button id="howto" class="mutebtn" style="margin-left:0">How to play</button><button id="saveBtn" class="mutebtn" style="margin-left:0">Save code</button><button id="mute" class="mutebtn" style="margin-left:0" aria-label="Toggle sound"></button><div class="hud" id="hud"></div></div>
- <nav class="tabs"><button data-tab="roll" class="cur">Roll</button><button data-tab="show">Showroom</button><button data-tab="titles">Titles</button></nav>
+ <nav class="tabs"><button data-tab="roll" class="cur">Roll</button><button data-tab="show">Showroom</button><button data-tab="titles">Titles</button><button data-tab="leaders">Leaderboard</button></nav>
 
  <div class="view cur" id="v-roll"><div class="grid">
   <section class="card fighterc"><div class="fhd" id="fhd"></div><div id="worth"></div><div id="faceTools"></div><div class="mini" id="minifig"></div><div class="pinfo" id="pinfo"></div><div id="rollOdds"></div></section>
@@ -655,6 +658,7 @@ button:hover:not(:disabled){background:#1f1c17;border-color:rgba(212,175,106,.5)
 
  
 
+ <div class="view" id="v-leaders"><section class="card"><h2>Leaderboard</h2><div class="lbsort" id="lbSort"></div><div id="lbStatus"></div><div class="lb" id="lb"></div></section></div>
  <div class="view" id="v-titles"><section class="card"><div id="titles"></div></section></div>
  <div class="view" id="v-season"><section class="card"><div id="season"></div></section></div>
  <div class="view" id="v-barber"><div class="grid"><section class="card"><h2>Barber shop</h2><div id="bmir"></div><div id="bres"></div></section><section class="card"><h2>Services</h2><div class="shop" id="bsvc"></div><p class="note">Hair treatments use 3× your luck. If the result is worse, you keep your old hair, so you never lose anything. A fresh cut always gives you a hairstyle and puts it on.</p></section></div></div>
@@ -1767,18 +1771,18 @@ function renderAnn(){const a=$('annc'),L=(NET.luck&&NET.luck.ends>now()?NET.luck
  a.innerHTML=h;a.classList.toggle('show',!!h)}
 setInterval(()=>{if(NET.lim||(NET.sched&&NET.sched.length))renderAnn()},1000);setInterval(()=>{if(NET.luck)renderAnn()},30000);
 function limActive(){const x=NET.lim;return x&&x.ends>now()&&COS[x.cat]?x:schedLim()}
-function renderLive(){
+function renderLive(){if(!$('liveStatus'))return;
  $('liveStatus').innerHTML=NET.on?`<p class="odds2" style="margin:0 0 8px">Online as <b>${esc(G.look.name)}</b>${NET.admin?' <span class="tagA">ADMIN</span>':''}. <button id="rename" style="min-height:30px;font-size:12px">Change name</button></p>`:`<div class="offline">${esc(NET.err||'Connecting…')}</div>`;
  renderFriends();renderPlayers();renderChatTabs();renderChat();
 }
-function renderPlayers(){
+function renderPlayers(){if(!$('plist'))return;
  if(!NET.on){$('plist').innerHTML='';return}
  const memberOf=uid=>Object.entries(NET.groups).filter(([g,x])=>x.members&&x.members[uid]).map(([g,x])=>x.name);
  const ps=Object.entries(NET.players).filter(([u,p])=>p&&p.name&&!isBanned(u)&&(p.online||u===NET.uid||now()-(+p.lastSeen||0)<864e5)).sort((a,b)=>(b[1].online-a[1].online)||(b[1].score-a[1].score));
  const nOn=ps.filter(([u,p])=>p.online).length;$('onlineHd').textContent=`Online now · ${nOn}`;
  $('plist').innerHTML=ps.map(([uid,p])=>{const gs=memberOf(uid);return `<div class="prow"><span class="dot ${p.online?'live':''}"></span><span class="sp"><b>${esc(p.name||'Player')}</b>${gs.map(g=>`<span class="tagv">${esc(g)}</span>`).join('')} <span class="odds2">${esc(p.rank||'')} · ${(+p.score||0).toFixed(1)}${p.rebirths?' · ✦'+(+p.rebirths):''}</span></span>${uid!==NET.uid?`${G.friends[uid]?'<span class="odds2">friend</span>':G.fsent[uid]?'<span class="odds2">requested</span>':`<button data-addf="${esc(uid)}">Add friend</button>`}<button data-dm="${esc(uid)}">Message</button>`:'<span class="odds2">you</span>'}</div>`}).join('')||'<div class="offline">Nobody here yet.</div>';
 }
-function renderChatTabs(){
+function renderChatTabs(){if(!$('chatTabs'))return;
  if(!NET.on){$('chatTabs').innerHTML='';return}
  const t=[['global','Everyone'],['inbox','Messages'],...Object.entries(NET.myGroups).map(([g,x])=>[g,x.name])];
  if(!t.some(x=>x[0]===NET.chan))NET.chan='global';
@@ -1857,7 +1861,7 @@ $('adm').addEventListener('click',e=>{const b=e.target.closest('#liveOps button'
 },true);
 
 let lbSort='score';
-function renderBoard(){
+function renderBoard(){if(!$('lb'))return;
  $('lbSort').innerHTML=[['score','Mog score'],['rebirths','Rebirths'],['comp','Compliments'],['online','Online now']].map(([k,n])=>`<button data-lbs="${k}" class="${lbSort===k?'sel':''}">${n}</button>`).join('');
  if(!NET.on){$('lbStatus').innerHTML=`<div class="offline">${esc(NET.err||'Connecting…')} The leaderboard needs multiplayer. Your own score: <b>${psl().toFixed(2)}</b> (${esc(rankOf(psl())[1])}).</div>`;$('lb').innerHTML='';return}
  $('lbStatus').innerHTML='';
@@ -2426,7 +2430,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('#saveBtn,#sbClos
  else if(b.id==='sbLoad'){const msg=$('sbMsg2');try{const o=readSaveCode($('sbIn').value);if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Tap again to replace your progress';msg.textContent=`Save found: ${o.look&&o.look.name?o.look.name:'Player'}, ${o.rolls||0} rolls, ${o.rebirths||0} rebirths.`;return}
   localStorage.setItem('mogrng1',JSON.stringify(o));save=()=>{};msg.textContent='Loaded. Restarting…';setTimeout(()=>location.reload(),400)}catch(x){msg.textContent=x.message;msg.style.color='#e0806e';delete b.dataset.sure;b.textContent='Load save'}}});
 
-/* single-player: multiplayer switched off */
+/* leaderboard: Firebase on for the leaderboard only */
+netInit();
 G.arch='normie';G.ang='front';G.sig=null;G.inj=null;['pose','light','mark','celeb'].forEach(k=>G.cosSel[k]=0);
 let bgHype=0;render();
 function firstRun(){if(!G.introDone){setTimeout(()=>{csPlay(csStory);const c0=csCb;csCb=()=>{c0();G.introDone=true;save();if(!G.tutDone)setTimeout(()=>tutShow(0),300)}},300)}else if(!G.tutDone)setTimeout(()=>tutShow(0),300)}
