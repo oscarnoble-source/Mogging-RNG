@@ -560,6 +560,20 @@ input[type=text]{font:16px Outfit,sans-serif;background:var(--card2);border:1px 
 @keyframes fxshake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
 .evt{margin:8px 0 2px;padding:9px 12px;border-radius:10px;border:1px solid var(--gold);background:rgba(212,175,106,.1);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;text-align:left}.evt b{color:#f3e6c4}.evt span{color:var(--gold);font-weight:600;white-space:nowrap}
 #worth{display:flex;justify-content:center;align-items:baseline;gap:8px;margin:2px 0 6px;font-size:12px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}#worth b{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:500;color:var(--gold);letter-spacing:0;text-transform:none}
+#faceTools{display:flex;justify-content:center;gap:8px;margin:0 0 6px}#faceTools button{min-height:30px;font-size:12px;padding:0 12px;border-radius:99px}#faceTools button.on2{background:var(--gold);color:#1a150b;border-color:var(--gold)}
+#scanfx{position:absolute;left:12px;right:12px;z-index:5;pointer-events:none;overflow:hidden;border-radius:12px}
+#scanfx .sgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(212,175,106,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,106,.12) 1px,transparent 1px);background-size:22px 22px;animation:fxfade 4.6s ease-out forwards}
+#scanfx .sline{position:absolute;left:0;right:0;height:3px;background:var(--gold);box-shadow:0 0 18px 6px rgba(212,175,106,.55);top:0;animation:scanmv 1.7s ease-in-out forwards}
+@keyframes scanmv{0%{top:4%}50%{top:70%}100%{top:20%;opacity:0}}
+#scanfx .sdots i{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px var(--gold);opacity:0;animation:fxtwinkle 1.4s ease-out .3s forwards}
+#scanfx .slabel{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);background:rgba(6,6,6,.82);border:1px solid var(--gold);border-radius:10px;padding:6px 14px;font-size:12px;color:var(--gold);letter-spacing:.08em;white-space:nowrap;text-align:center;display:flex;flex-direction:column;gap:2px}
+#scanfx.done .slabel small{font-size:10px;color:var(--mut);letter-spacing:.12em;text-transform:uppercase}#scanfx.done .slabel b{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:500;color:#f3e6c4;letter-spacing:0}#scanfx.done .slabel span{font-size:11px;color:var(--ink);letter-spacing:0}
+#scanfx.out{opacity:0;transition:opacity .5s}
+#savebox{position:fixed;inset:0;background:rgba(4,4,4,.8);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}#savebox.show{display:flex}
+.sbx{background:#100f0d;border:1px solid rgba(212,175,106,.4);border-radius:14px;padding:18px 20px;width:min(520px,100%);max-height:90vh;overflow:auto}
+.sbh{display:flex;justify-content:space-between;align-items:center}.sbh h2{margin:0}.sbh button{min-height:34px;padding:0 10px}
+.sbx h3{margin:18px 0 4px;font-size:15px;color:#f3e6c4}.sbx textarea{width:100%;box-sizing:border-box;background:#070707;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:12px/1.4 ui-monospace,Menlo,monospace;resize:vertical;word-break:break-all}
+.sbr{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
 /* ===== Luxury theme: black and gold ===== */
 :root{--ink:#efe7d6;--mut:#968d7c;--line:rgba(212,175,106,.16);--red:#e0806e;--gold:#d4af6a;--lil:#e8cf9a;--card:#121110;--card2:#0c0b0a;--bg:#060606}
 body{background:radial-gradient(900px 500px at 50% -10%,rgba(212,175,106,.08),transparent 65%),#060606!important;font-family:Inter,system-ui,sans-serif!important;letter-spacing:.005em}
@@ -606,11 +620,11 @@ button:hover:not(:disabled){background:#1f1c17;border-color:rgba(212,175,106,.5)
 </head>
 <body>
 <div id="annc" role="status"></div><div class="wrap">
- <div class="top"><h1>Mog <span>RNG</span></h1><button id="adminBtn" class="mutebtn" style="margin-left:auto">Admin</button><button id="replayIntro" class="mutebtn" style="margin-left:0">Intro</button><button id="howto" class="mutebtn" style="margin-left:0">How to play</button><button id="mute" class="mutebtn" style="margin-left:0" aria-label="Toggle sound"></button><div class="hud" id="hud"></div></div>
+ <div class="top"><h1>Mog <span>RNG</span></h1><button id="adminBtn" class="mutebtn" style="margin-left:auto">Admin</button><button id="replayIntro" class="mutebtn" style="margin-left:0">Intro</button><button id="howto" class="mutebtn" style="margin-left:0">How to play</button><button id="saveBtn" class="mutebtn" style="margin-left:0">Save code</button><button id="mute" class="mutebtn" style="margin-left:0" aria-label="Toggle sound"></button><div class="hud" id="hud"></div></div>
  <nav class="tabs"><button data-tab="roll" class="cur">Roll</button><button data-tab="show">Showroom</button><button data-tab="titles">Titles</button></nav>
 
  <div class="view cur" id="v-roll"><div class="grid">
-  <section class="card fighterc"><div class="fhd" id="fhd"></div><div id="worth"></div><div class="mini" id="minifig"></div><div class="pinfo" id="pinfo"></div><div id="rollOdds"></div></section>
+  <section class="card fighterc"><div class="fhd" id="fhd"></div><div id="worth"></div><div id="faceTools"></div><div class="mini" id="minifig"></div><div class="pinfo" id="pinfo"></div><div id="rollOdds"></div></section>
   <section class="card stage mid">
    <div class="reveal" id="reveal"><span class="slot">Tap roll to start your glow up</span><span class="nm">Day One</span><span class="odds">&nbsp;</span><span class="tease" id="tease"></span></div>
    <button class="rollbtn" id="roll">ROLL</button>
@@ -821,7 +835,7 @@ const POSTW=["That was the lighting. I'll see you again.","Fine. One more. Winne
 const POSTL=["Told you. Stay in the mirror.","Two-nil. Go back to rolling.","The cover is mine. Enjoy the group photo."];
 
 /* ---------- state ---------- */
-const DEF={v:1,cash:0,rolls:0,luck:0,speed:0,auto:false,eq:{},col:{},div:0,rank:0,w:0,l:0,ko:0,best:0,bestK:null,hype:0,aeq:true,crowns:[],archs:['normie'],arch:'normie',angs:['front'],ang:'front',sigs:[],sig:null,cos:Object.fromEntries(COSK.map(k=>[k,[0]])),cosSel:Object.fromEntries(COSK.map(k=>[k,0])),inj:null,rival:null,bestKO:null,fans:0,tl:[],muted:false,evt:null,evtNext:0,r2:{},r2b:{},twin:null,merch:null,merchNext:0,ach:{},title:null,bullyBeat:[],bullyTxt:0,tree:[],heir:null,heirPick:null,comp:0,layer:null,combos:[],friends:{},fsent:{},fproc:[],pass:null,barberFree:0,lastPull:null,look:{skin:2,hair:1,hcol:1,iris:0,beard:0,name:'Glow Kid',nick:'Day One'}};
+const DEF={v:1,cash:0,rolls:0,luck:0,speed:0,auto:false,eq:{},col:{},div:0,rank:0,w:0,l:0,ko:0,best:0,bestK:null,hype:0,aeq:true,crowns:[],archs:['normie'],arch:'normie',angs:['front'],ang:'front',sigs:[],sig:null,cos:Object.fromEntries(COSK.map(k=>[k,[0]])),cosSel:Object.fromEntries(COSK.map(k=>[k,0])),inj:null,rival:null,bestKO:null,fans:0,tl:[],muted:false,gr:false,evt:null,evtNext:0,r2:{},r2b:{},twin:null,merch:null,merchNext:0,ach:{},title:null,bullyBeat:[],bullyTxt:0,tree:[],heir:null,heirPick:null,comp:0,layer:null,combos:[],friends:{},fsent:{},fproc:[],pass:null,barberFree:0,lastPull:null,look:{skin:2,hair:1,hcol:1,iris:0,beard:0,name:'Glow Kid',nick:'Day One'}};
 let G=JSON.parse(JSON.stringify(DEF));
 try{const s=JSON.parse(localStorage.getItem('mogrng1')||'null');if(s)G={...G,...s,look:{...G.look,...(s.look||{})},cos:{...G.cos,...(s.cos||{})},cosSel:{...G.cosSel,...(s.cosSel||{})}}}catch(e){}
 {const vs=Object.values(G.eq).filter(v=>typeof v==='number').sort((a,b)=>a-b),med=vs.length&&G.rolls?Math.min(200,vs[Math.floor(vs.length/2)]):0;ITEMS.forEach(it=>{if(G.eq[it.k]==null){G.eq[it.k]=med;if(med)G.col[it.k+'|'+med]=(G.col[it.k+'|'+med]||0)+1}})}
@@ -1013,6 +1027,13 @@ function figure(id,opt={}){
  else if(ew==='visor')H+=`<path d="M${X(cw-2,-1)} 100 Q120 92 ${X(cw-2,1)} 100 L${X(cw-6,1)} 114 Q120 120 ${X(cw-6,-1)} 114Z" fill="#7ff6ff" fill-opacity=".55" stroke="#fff" stroke-width="1.2"/><path d="M${X(cw-10,-1)} 102 Q120 96 ${X(cw-14,1)} 102" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none"/>`;
  if(mine&&G.rebirths)H+=`<ellipse cx="120" cy="${ht-8}" rx="30" ry="6.5" fill="none" stroke="#ffd84d" stroke-width="3.2"/><ellipse cx="120" cy="${ht-8}" rx="30" ry="6.5" fill="none" stroke="#fff3b0" stroke-width="1" opacity=".8"/>`;
  const hx=pose==='tilt'?`rotate(-6 120 110)`:pose==='chin'?`translate(0 -4) rotate(0)`:'';
+ if(!opp&&!day1&&G.gr){const nb=126,gc='#e8c46f',t1=97-hl,t2=nb-97,t3=chy-nb,ln=(x1,y1,x2,y2,d)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${gc}" stroke-width=".9" ${d?'stroke-dasharray="3 2"':''} opacity=".9"/>`,tx=(x,y,t,a)=>`<text x="${x}" y="${y}" font-size="6.5" fill="${gc}" text-anchor="${a||'start'}" font-family="Inter,sans-serif">${t}</text>`;
+  H+=`<g pointer-events="none">`+ln(120,hl-8,120,chy+6,1)+[hl,97,nb,chy].map(y=>ln(120-cw-8,y,120+cw+8,y)).join('')+ln(X(17,-1)-10,106,X(17,1)+10,106,1)
+   +[X(17,-1)-10,X(17,-1)+10,X(17,1)-10,X(17,1)+10].map(x=>ln(x,101,x,111)).join('')
+   +`<rect x="${120-cw}" y="${hl-6}" width="${2*cw}" height="${chy-hl+6}" fill="none" stroke="${gc}" stroke-width=".7" opacity=".6"/>`
+   +`<path d="M${120+cw} ${chy} A${(chy-hl)*.618} ${(chy-hl)*.618} 0 0 1 ${120+cw-(chy-hl)*.618} ${chy-(chy-hl)*.618} A${(chy-hl)*.382} ${(chy-hl)*.382} 0 0 1 ${120+cw-(chy-hl)*.236} ${chy-(chy-hl)*.85}" fill="none" stroke="${gc}" stroke-width=".8" opacity=".75"/>`
+   +tx(120+cw+10,(hl+97)/2+2,'1')+tx(120+cw+10,(97+nb)/2+2,(t2/t1).toFixed(2))+tx(120+cw+10,(nb+chy)/2+2,(t3/t1).toFixed(2))
+   +tx(120-cw-10,hl-2,'Thirds','end')+tx(120,chy+16,`Golden ratio match ${grMatch(E)}%`,'middle')+`</g>`}
  const head=`<g class="hd"><g transform="translate(0 ${hdy}) ${hx}">${H}</g></g>`;
  /* invisible hit areas for aura features */
  const AU=['voice','drip','scent','conf','rizz'].map((k,i)=>P(k,`<rect x="${4}" y="${200+i*26}" width="1" height="1" fill="transparent"/>`)).join('');
@@ -1381,7 +1402,7 @@ function render(){try{accCheck()}catch(e){}
  if(tab==='leaders')renderBoard();
  if(tab==='season')renderSeason();
  if(tab==='titles')renderTitles();
- achCheck();applyTod();renderCorners();if(tab==='roll'){renderMerch();renderRollOdds();renderWorth()}
+ achCheck();applyTod();renderCorners();if(tab==='roll'){renderMerch();renderRollOdds();renderWorth();renderFaceTools()}
  if(tab==='show'){renderShowNav();if(showSub==='overview'){renderStuff();renderFlexStrip()}if(showSub==='items'){if(flexTab==='scent')renderShelf();renderFlex()}if(showSub==='chars'){renderBully()}if(showSub==='family')renderTree()}
  if(tab==='barber')renderBarber();
  if(tab==='index'){
@@ -2371,6 +2392,39 @@ function fitWorth(){let v=0;for(const c of ['watch','kicks','car','phone','shade
  const f=fragFam(G.eq.scent);if(G.eq.scent>200)v+=FRAG_P[19]*3;else if(f>=0)v+=Math.round(FRAG_P[f]*FRAG_M[(G.eq.scent-1)%10]);return v}
 const usd=v=>'$'+Math.round(v).toLocaleString('en-US');
 function renderWorth(){const el=$('worth');if(!el)return;const v=fitWorth(),h=`<span>Fit worth</span><b>${usd(v)}</b>`;if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}}
+
+// ===== Face scan + golden ratio =====
+function bestFeat(){let b=ITEMS[0];for(const it of ITEMS)if((G.eq[it.k]||0)>(G.eq[b.k]||0))b=it;return b}
+function grMatch(E=G.eq){const ks=['harmony','maxilla','jaw','cheek','eyes','tilt','nose','lips'];return Math.round(40+60*ks.reduce((a,k)=>a+Math.sqrt((E[k]||0)/NT),0)/ks.length)}
+function faceScan(){const card=document.querySelector('.fighterc'),m=$('minifig');if(!card||!m||$('scanfx'))return;
+ const o=document.createElement('div');o.id='scanfx';o.style.top=m.offsetTop+'px';o.style.height=Math.min(m.offsetHeight,m.querySelector('svg')?m.querySelector('svg').getBoundingClientRect().height:340)+'px';
+ o.innerHTML='<div class="sgrid"></div><div class="sline"></div><div class="sdots">'+Array.from({length:14},()=>`<i style="left:${28+Math.random()*44}%;top:${18+Math.random()*40}%"></i>`).join('')+'</div><div class="slabel">Scanning face…</div>';
+ card.appendChild(o);let n=0;const iv=setInterval(()=>{SFX.tick&&SFX.tick();if(++n>=8)clearInterval(iv)},180);
+ setTimeout(()=>{const s=psl(),r=rankOf(s),bf=bestFeat();o.classList.add('done');o.querySelector('.slabel').innerHTML=`<small>Scan complete</small><b>${s.toFixed(2)} · ${esc(r[1])}</b><span>Best feature: ${esc(TN(bf.k,G.eq[bf.k]))} ${esc(bf.n)}</span><span>Golden ratio match: ${grMatch()}%</span>`;SFX.ding&&SFX.ding()},1700);
+ setTimeout(()=>{o.classList.add('out');setTimeout(()=>o.remove(),500)},4600)}
+function renderFaceTools(){const el=$('faceTools');if(!el)return;const h=`<button id="grBtn" class="${G.gr?'on2':''}">${G.gr?'Hide golden ratio':'Golden ratio'}</button><button id="scanBtn">Scan face</button>`;if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}}
+document.addEventListener('click',e=>{if(e.target.closest('#grBtn')){G.gr=!G.gr;save();render()}else if(e.target.closest('#scanBtn'))faceScan()});
+let scannedOnce=false;setInterval(()=>{if(scannedOnce||!G.named||tab!=='roll'||cutOpen||document.querySelector('#tut.show,#tutbox.show,.tut.show'))return;scannedOnce=true;setTimeout(faceScan,600)},1200);
+
+// ===== Save codes =====
+function makeSaveCode(){save();const j=localStorage.getItem('mogrng1')||JSON.stringify(G);return 'MOG1-'+btoa(unescape(encodeURIComponent(j)))}
+function readSaveCode(c){c=(c||'').replace(/\s+/g,'');if(!c.startsWith('MOG1-'))throw new Error('That doesn\'t look like a Mog RNG save code. It should start with MOG1-.');
+ let o;try{o=JSON.parse(decodeURIComponent(escape(atob(c.slice(5)))))}catch(e){throw new Error('That code is broken or incomplete. Copy the whole thing and try again.')}
+ if(!o||typeof o!=='object'||!o.eq)throw new Error('That code doesn\'t contain a Mog RNG save.');return o}
+function openSaveBox(){let m=$('savebox');if(!m){m=document.createElement('div');m.id='savebox';document.body.appendChild(m)}
+ m.innerHTML=`<div class="sbx"><div class="sbh"><h2>Save code</h2><button id="sbClose" aria-label="Close">✕</button></div>
+ <p class="odds2">Copy this code to back up your progress or move it to another computer or website (like your GitHub version).</p>
+ <textarea id="sbOut" readonly rows="4">${makeSaveCode()}</textarea>
+ <div class="sbr"><button class="go2" id="sbCopy">Copy code</button><span class="odds2" id="sbMsg1"></span></div>
+ <h3>Load a save code</h3><p class="odds2">Paste a code here. This replaces your current progress on this device.</p>
+ <textarea id="sbIn" rows="4" placeholder="MOG1-..."></textarea>
+ <div class="sbr"><button class="go2" id="sbLoad">Load save</button><span class="odds2" id="sbMsg2"></span></div></div>`;
+ m.classList.add('show')}
+document.addEventListener('click',e=>{const b=e.target.closest('#saveBtn,#sbClose,#sbCopy,#sbLoad');if(!b){if(e.target.id==='savebox')$('savebox').classList.remove('show');return}
+ if(b.id==='saveBtn')openSaveBox();else if(b.id==='sbClose')$('savebox').classList.remove('show');
+ else if(b.id==='sbCopy'){const t=$('sbOut');t.select();const done=()=>{$('sbMsg1').textContent='Copied'};if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(done,()=>{document.execCommand('copy');done()});else{document.execCommand('copy');done()}}
+ else if(b.id==='sbLoad'){const msg=$('sbMsg2');try{const o=readSaveCode($('sbIn').value);if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Tap again to replace your progress';msg.textContent=`Save found: ${o.look&&o.look.name?o.look.name:'Player'}, ${o.rolls||0} rolls, ${o.rebirths||0} rebirths.`;return}
+  localStorage.setItem('mogrng1',JSON.stringify(o));save=()=>{};msg.textContent='Loaded. Restarting…';setTimeout(()=>location.reload(),400)}catch(x){msg.textContent=x.message;msg.style.color='#e0806e';delete b.dataset.sure;b.textContent='Load save'}}});
 
 /* single-player: multiplayer switched off */
 G.arch='normie';G.ang='front';G.sig=null;G.inj=null;['pose','light','mark','celeb'].forEach(k=>G.cosSel[k]=0);
