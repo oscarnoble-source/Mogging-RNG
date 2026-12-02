@@ -491,6 +491,7 @@ input[type=text]{font:16px Outfit,sans-serif;background:var(--card2);border:1px 
 .ro:hover,.ro.sel{border-color:var(--gold)}.ro .rn{grid-column:1;grid-row:1;font-size:12px;font-weight:700;color:#fff}.ro .rp{grid-column:2;grid-row:1;font-size:11px;color:rgba(255,255,255,.75);white-space:nowrap;display:flex;align-items:center;gap:4px}.ro .rp i{width:7px;height:7px;border-radius:50%;display:inline-block}
 .ro .rt{grid-column:1/3;grid-row:2;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rokey{font-size:11px;color:var(--mut);margin:8px 0 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.rokey i{width:7px;height:7px;border-radius:50%;display:inline-block;margin-left:4px}
+.lbadm{display:flex;flex-direction:column;gap:4px;max-height:340px;overflow:auto}.lbar{display:flex;align-items:center;gap:10px;padding:6px 8px;border:1px solid var(--line);border-radius:8px}.lbar .pos{width:22px;color:var(--gold);font-weight:600}.lbar .nm{flex:1;min-width:0;font-size:13px}.lbar button{min-height:30px;font-size:12px;padding:0 10px}
 #annc{position:sticky;top:0;z-index:13;display:none;background:var(--lil);color:#1b1533;font-weight:700;padding:10px 16px;text-align:center}
 #annc.show{display:block}
 #annc small{font-weight:500;margin-left:8px}
@@ -617,6 +618,7 @@ button:hover:not(:disabled){background:#1f1c17;border-color:rgba(212,175,106,.5)
 .tod-night{background:#07080d!important}
 .fighterc,.figcard{border-color:rgba(212,175,106,.22)!important}
 .mini svg{border-radius:10px!important}
+#adm .box{background:#100f0d!important;border-color:rgba(212,175,106,.4)!important;border-radius:14px!important}#adm input,#adm select{background:#070707!important;border-color:var(--line)!important;color:var(--ink)!important}
 #toast{background:#0f0d09!important;border-color:rgba(212,175,106,.55)!important;color:var(--ink)!important}
 #toast b,#toast strong{color:var(--gold)!important}
 </style>
@@ -2147,7 +2149,22 @@ function adminExtraHTML(){
  <div class="row"><select id="evT"><option value="luck">Luck event</option><option value="limited">Limited item</option></select><select id="evM"><option>2</option><option selected>3</option><option>5</option><option>10</option></select><span>×</span><select id="evL" style="flex:1">${LIMITED.map(([c,n],k)=>`<option value="${k}">${esc(n)}</option>`).join('')}</select><span>1 in</span><select id="evO"><option>100</option><option selected>500</option><option>2000</option><option>10000</option></select></div>
  <div class="row"><span>Starts</span><input type="datetime-local" id="evS" value="${dl}"><span>for</span><input type="number" id="evD" value="60" min="1" style="width:80px"><span>min</span><button class="go2" id="evGo">Schedule</button></div>
  ${sch.length?sch.map(e=>{const on=e.start<=now();return `<div class="row evrow"><span>${on?'<b style="color:var(--gold)">LIVE</b> ':''}${e.type==='luck'?`×${e.mult} luck`:`Limited: ${esc(e.name)} (1 in ${fmt(+e.odds)})`} · ${new Date(e.start).toLocaleString([], {weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${e.mins} min</span><button data-evdel="${esc(e.id)}">Delete</button></div>`}).join(''):'<p class="odds2" style="margin:0">Nothing scheduled.</p>'}`}
-const _loh=liveOpsHTML;liveOpsHTML=function(){return ''};
+const _loh=liveOpsHTML;
+liveOpsHTML=function(){
+ if(!NET.on)return `<h3>Leaderboard</h3><div class="offline">${esc(NET.err||'Connecting…')} Leaderboard tools work on your GitHub website.</div>`;
+ if(!NET.admin)return `<h3>Leaderboard</h3><p class="odds2" style="margin:0 0 6px">Sign in with your Firebase admin account to remove people from the leaderboard.</p><form class="row" id="fbLogin"><input type="email" id="fbEm" placeholder="Admin email" autocomplete="username" style="flex:1"><input type="password" id="fbPw" placeholder="Password" autocomplete="current-password" style="flex:1"><button class="go2" type="submit">Sign in</button></form><p class="err" id="fbErr"></p>`;
+ const all={...(NET.board||{}),...NET.players};const rows=Object.entries(all).filter(([u,p])=>p&&p.name).sort((a,b)=>(+b[1].score||0)-(+a[1].score||0));
+ const banned=rows.filter(([u])=>isBanned(u));
+ return `<h3>Leaderboard <span class="tagA">ADMIN</span></h3><p class="odds2" style="margin:0 0 8px"><b>Delete</b> removes someone's entry; it comes back if they play again. <b>Ban</b> hides them from the leaderboard for good.</p>
+ <div class="lbadm">${rows.map(([u,p],i)=>`<div class="lbar"><span class="pos">${i+1}</span><span class="nm"><b>${esc(p.name)}</b>${u===NET.uid?' <span class="odds2">(you)</span>':''}${isBanned(u)?' <span class="tagA" style="background:#e0806e">BANNED</span>':''}<br><span class="odds2">${esc(p.rank||'')} · ${(+p.score||0).toFixed(2)}${p.online?' · online':''}</span></span>${u===NET.uid?'':`<button data-lbdel="${esc(u)}">Delete</button>${isBanned(u)?`<button data-lbunban="${esc(u)}">Unban</button>`:`<button class="warnb" data-lbban="${esc(u)}">Ban</button>`}`}</div>`).join('')||'<p class="odds2">Nobody on the leaderboard yet.</p>'}</div>
+ <div class="row" style="margin-top:8px"><button id="lbOld">Delete everyone offline for 1+ day</button><button id="fbOut">Sign out of admin</button></div>${banned.length?`<p class="odds2">${banned.length} banned.</p>`:''}`};
+$('adm').addEventListener('click',e=>{const b=e.target.closest('[data-lbdel],[data-lbban],[data-lbunban],#lbOld');if(!b||!NET.on||!NET.admin)return;e.stopPropagation();
+ const nm=u=>({...(NET.board||{}),...NET.players}[u]||{}).name||'player',fail=x=>toast('Leaderboard','Could not do that: '+x.message,'#e0806e');
+ if(b.dataset.lbdel){const u=b.dataset.lbdel;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Sure?';return}ref('players/'+u).remove().then(()=>{toast('Leaderboard',`Deleted ${nm(u)}`,'#d4af6a');if(NET.board)delete NET.board[u];admPanel()}).catch(fail)}
+ else if(b.dataset.lbban){const u=b.dataset.lbban;ref('mod/'+u).set({ban:true}).then(()=>{toast('Leaderboard',`Banned ${nm(u)}`,'#d4af6a');admPanel()}).catch(fail)}
+ else if(b.dataset.lbunban){const u=b.dataset.lbunban;ref('mod/'+u).remove().then(()=>{toast('Leaderboard',`Unbanned ${nm(u)}`,'#d4af6a');admPanel()}).catch(fail)}
+ else if(b.id==='lbOld'){const cut=now()-864e5,all={...(NET.board||{}),...NET.players},ids=Object.entries(all).filter(([u,p])=>u!==NET.uid&&p&&!p.online&&(+p.lastSeen||0)<cut).map(([u])=>u);Promise.all(ids.map(u=>ref('players/'+u).remove())).then(()=>{ids.forEach(u=>NET.board&&delete NET.board[u]);toast('Leaderboard',`Deleted ${ids.length} old player${ids.length===1?'':'s'}`,'#d4af6a');admPanel()}).catch(fail)}},true);
+
 const _admP2=admPanel;admPanel=function(){_admP2();const c=$('gvC');if(c)c.onchange=()=>{$('gvI').innerHTML=COS[c.value].items.map(x=>`<option>${esc(x[0])}</option>`).join('')}};
 $('adm').addEventListener('click',e=>{const b=e.target.closest('#liveOps button');if(!b||!NET.on||!NET.admin)return;const id=b.id,v=x=>$(x).value,TS=firebase.database.ServerValue.TIMESTAMP;
  const send=(u,extra,msg)=>{if(!u)return;ref('inbox/'+u).push({from:NET.uid,name:'Admin',to:u,text:'sent you a gift',ts:TS,kind:'agift',...extra}).then(()=>opsDone(msg)).catch(x=>toast('Live ops','Could not send: '+x.message,'#ff8a8a'))};
